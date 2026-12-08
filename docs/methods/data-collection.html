@@ -379,22 +379,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="environment-setup" class="level2">
 <h2 class="anchored" data-anchor-id="environment-setup">Environment Setup</h2>
-<div id="c5298cc2" class="cell" data-execution_count="14">
+<div id="519a5773" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="175918e2" class="cell" data-execution_count="2">
+<div id="dd7068c7" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="edf2ca02" class="cell" data-execution_count="3">
+<div id="94a758fb" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Folder for saved downloads, so each dataset only gets downloaded once</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> Path(<span class="st">"data"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>data_dir.mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="nyc-open-data-api-token-and-header" class="level3">
 <h3 class="anchored" data-anchor-id="nyc-open-data-api-token-and-header">NYC Open Data API token and header</h3>
-<div id="863a217f" class="cell" data-execution_count="4">
+<div id="1fec647b" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Retrieve token from environment</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>token <span class="op">=</span> os.environ.get(<span class="st">"NYC_APP_TOKEN"</span>, <span class="st">""</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Token found"</span> <span class="cf">if</span> token <span class="cf">else</span> <span class="st">"No token: that's OK, downloads will just be slower"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -402,7 +402,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Token found</code></pre>
 </div>
 </div>
-<div id="de1568e3" class="cell">
+<div id="23346bc2" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Header for request</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>headers <span class="op">=</span> {<span class="st">"X-App-Token"</span>: token}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -412,14 +412,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="dob-now-approved-permits">DOB NOW: Approved Permits</h2>
 <section id="api-endpoint" class="level3">
 <h3 class="anchored" data-anchor-id="api-endpoint">API endpoint</h3>
-<div id="6d9b2781" class="cell" data-execution_count="5">
+<div id="af0f6087" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># API endpoint</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://data.cityofnewyork.us/api/v3/views/rbx6-tga4/query.json"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="previewing-the-first-5-records" class="level3">
 <h3 class="anchored" data-anchor-id="previewing-the-first-5-records">Previewing the first 5 records</h3>
-<div id="2a1bab71" class="cell" data-execution_count="18">
+<div id="23d8917d" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the first 5 records</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>soql_query <span class="op">=</span> (</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SELECT * "</span></span>
@@ -730,7 +730,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="counting-records-of-interest" class="level3">
 <h3 class="anchored" data-anchor-id="counting-records-of-interest">Counting records of interest</h3>
-<div id="d7bd4058" class="cell" data-execution_count="19">
+<div id="2b62d791" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count permits issued after January 1, 2017 in Brooklyn and Queens</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>soql_query <span class="op">=</span> (</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SELECT count(*) AS permit_count "</span></span>
@@ -752,7 +752,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="downloading-records-one-page-at-a-time" class="level3">
 <h3 class="anchored" data-anchor-id="downloading-records-one-page-at-a-time">Downloading records one page at a time</h3>
-<div id="3a7fb471" class="cell" data-execution_count="17">
+<div id="079cd3d6" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>parquet_path <span class="op">=</span> data_dir <span class="op">/</span> <span class="st">"dob_approved_permits_bk_qn_2017.parquet"</span></span>
@@ -825,7 +825,7 @@ Saved to data/dob_approved_permits_bk_qn_2017.parquet</code></pre>
 </section>
 <section id="loading-the-saved-records" class="level3">
 <h3 class="anchored" data-anchor-id="loading-the-saved-records">Loading the saved records</h3>
-<div id="f5621d0a" class="cell" data-execution_count="21">
+<div id="6b37bd53" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>permits <span class="op">=</span> pd.read_parquet(data_dir <span class="op">/</span> <span class="st">"dob_approved_permits_bk_qn_2017.parquet"</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(permits.shape)</span>
@@ -1148,14 +1148,14 @@ Saved to data/dob_approved_permits_bk_qn_2017.parquet</code></pre>
 <h2 class="anchored" data-anchor-id="dob-bis-approved-permits-legacy-system">DOB BIS: Approved Permits (legacy system)</h2>
 <section id="api-endpoint-1" class="level3">
 <h3 class="anchored" data-anchor-id="api-endpoint-1">API endpoint</h3>
-<div id="64f9a447" class="cell" data-execution_count="6">
+<div id="228bd047" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># API endpoint</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>bis_url <span class="op">=</span> <span class="st">"https://data.cityofnewyork.us/api/v3/views/ipu4-2q9a/query.json"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="downloading-records-one-page-at-a-time-1" class="level3">
 <h3 class="anchored" data-anchor-id="downloading-records-one-page-at-a-time-1">Downloading records one page at a time</h3>
-<div id="3fc7fc44" class="cell" data-execution_count="7">
+<div id="2fe0aed9" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Legacy BIS permits for Brooklyn and Queens, issued 2017 onward</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>bis_path <span class="op">=</span> data_dir <span class="op">/</span> <span class="st">"dob_permit_issuance_bis_bk_qn_2017.parquet"</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1211,7 +1211,7 @@ Saved to data/dob_approved_permits_bk_qn_2017.parquet</code></pre>
 </section>
 <section id="loading-the-saved-records-1" class="level3">
 <h3 class="anchored" data-anchor-id="loading-the-saved-records-1">Loading the saved records</h3>
-<div id="904b3651" class="cell" data-execution_count="8">
+<div id="7424e9fa" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>bis <span class="op">=</span> pd.read_parquet(data_dir <span class="op">/</span> <span class="st">"dob_permit_issuance_bis_bk_qn_2017.parquet"</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bis.shape)</span>
@@ -1372,14 +1372,14 @@ Saved to data/dob_approved_permits_bk_qn_2017.parquet</code></pre>
 <h2 class="anchored" data-anchor-id="dob-ecb-violations">DOB ECB Violations</h2>
 <section id="api-endpoint-2" class="level3">
 <h3 class="anchored" data-anchor-id="api-endpoint-2">API endpoint</h3>
-<div id="540f1d95" class="cell" data-execution_count="7">
+<div id="b4fa58c7" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># API endpoint</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://data.cityofnewyork.us/api/v3/views/6bgk-3dad/query.json"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="previewing-the-first-5-records-1" class="level3">
 <h3 class="anchored" data-anchor-id="previewing-the-first-5-records-1">Previewing the first 5 records</h3>
-<div id="dc0fae4b" class="cell" data-execution_count="8">
+<div id="fccd2a64" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the first 5 records</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>soql_query <span class="op">=</span> (</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SELECT * "</span></span>
@@ -1619,7 +1619,7 @@ Saved to data/dob_approved_permits_bk_qn_2017.parquet</code></pre>
 </section>
 <section id="counting-records-of-interest-1" class="level3">
 <h3 class="anchored" data-anchor-id="counting-records-of-interest-1">Counting records of interest</h3>
-<div id="8d280311" class="cell" data-execution_count="12">
+<div id="718b5866" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count violations issued on or after January 1, 2017 in Brooklyn (3) and Queens (4)</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>soql_query <span class="op">=</span> (</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SELECT count(*) AS violation_count "</span></span>
@@ -1641,7 +1641,7 @@ Saved to data/dob_approved_permits_bk_qn_2017.parquet</code></pre>
 </section>
 <section id="downloading-records-one-page-at-a-time-2" class="level3">
 <h3 class="anchored" data-anchor-id="downloading-records-one-page-at-a-time-2">Downloading records one page at a time</h3>
-<div id="edfe2155" class="cell" data-execution_count="13">
+<div id="e7fc11f4" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>parquet_path <span class="op">=</span> data_dir <span class="op">/</span> <span class="st">"dob_ecb_violations_bk_qn_2017.parquet"</span></span>
@@ -1712,7 +1712,7 @@ Saved to data/dob_ecb_violations_bk_qn_2017.parquet</code></pre>
 </section>
 <section id="loading-the-saved-records-2" class="level3">
 <h3 class="anchored" data-anchor-id="loading-the-saved-records-2">Loading the saved records</h3>
-<div id="3bb1265e" class="cell" data-execution_count="14">
+<div id="313329d6" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load saved violations (dates and dollar amounts keep their types in the parquet file)</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>violations <span class="op">=</span> pd.read_parquet(data_dir <span class="op">/</span> <span class="st">"dob_ecb_violations_bk_qn_2017.parquet"</span>)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>

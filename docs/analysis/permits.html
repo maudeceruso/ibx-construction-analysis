@@ -304,7 +304,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <section id="imports" class="level3">
 <h3 class="anchored" data-anchor-id="imports">Imports</h3>
-<div id="c793c3ba" class="cell" data-execution_count="230">
+<div id="4c891d4f" class="cell" data-execution_count="230">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -936,7 +936,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="color-palette" class="level3">
 <h3 class="anchored" data-anchor-id="color-palette">Color palette</h3>
-<div id="680d4e6d" class="cell" data-execution_count="231">
+<div id="017180f1" class="cell" data-execution_count="231">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Distance band colors: copper (Near), plum (Middle), warm grey (Far)</span></span>
@@ -963,7 +963,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="load-the-cleaned-data" class="level3">
 <h3 class="anchored" data-anchor-id="load-the-cleaned-data">Load the cleaned data</h3>
-<div id="59b7b13f" class="cell" data-execution_count="232">
+<div id="9371175e" class="cell" data-execution_count="232">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> Path(<span class="st">"data"</span>)</span>
@@ -979,7 +979,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="convert-pluto-lots-from-polygons-to-points" class="level3">
 <h3 class="anchored" data-anchor-id="convert-pluto-lots-from-polygons-to-points">Convert PLUTO lots from polygons to points</h3>
-<div id="473e98f3" class="cell" data-execution_count="233">
+<div id="fed88fb4" class="cell" data-execution_count="233">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One point per lot: the center of the lot, in feet (EPSG:2263)</span></span>
@@ -988,7 +988,7 @@ if (window.Jupyter !== undefined) {
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>lot_points <span class="op">=</span> lots[[<span class="st">"bbl"</span>, <span class="st">"band"</span>, <span class="st">"dist_ft"</span>, <span class="st">"x"</span>, <span class="st">"y"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="6cad43ca" class="cell" data-execution_count="234">
+<div id="55624dc1" class="cell" data-execution_count="234">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>lot_points.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1055,7 +1055,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="2302d80e" class="cell" data-execution_count="235">
+<div id="df804f34" class="cell" data-execution_count="235">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(permits.shape, violations.shape, lots.shape, lots.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1070,7 +1070,7 @@ if (window.Jupyter !== undefined) {
 <h2 class="anchored" data-anchor-id="where-was-construction-activity-concentrated-after-the-announcement">Where Was Construction Activity Concentrated After the Announcement?</h2>
 <section id="which-neighborhoods-issued-the-most-permits-per-lot" class="level3">
 <h3 class="anchored" data-anchor-id="which-neighborhoods-issued-the-most-permits-per-lot">Which neighborhoods issued the most permits per lot?</h3>
-<div id="77c11482" class="cell" data-execution_count="253">
+<div id="33b89e70" class="cell" data-execution_count="253">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Post-announcement permits per 1,000 lots, by neighborhood</span></span>
@@ -1188,7 +1188,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="which-neighborhoods-had-the-most-construction-violations-per-lot" class="level3">
 <h3 class="anchored" data-anchor-id="which-neighborhoods-had-the-most-construction-violations-per-lot">Which neighborhoods had the most construction violations per lot?</h3>
-<div id="c190da5d" class="cell" data-execution_count="254">
+<div id="1ed9ce7b" class="cell" data-execution_count="254">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Post-announcement violations per 1,000 lots, by neighborhood</span></span>
@@ -1308,7 +1308,7 @@ if (window.Jupyter !== undefined) {
 <h2 class="anchored" data-anchor-id="where-did-permits-and-violations-rise-or-fall-after-the-announcement">Where Did Permits and Violations Rise or Fall After the Announcement?</h2>
 <section id="how-is-change-between-the-two-periods-measured" class="level3">
 <h3 class="anchored" data-anchor-id="how-is-change-between-the-two-periods-measured">How is change between the two periods measured?</h3>
-<div id="d857e04b" class="cell" data-execution_count="251">
+<div id="367453b0" class="cell" data-execution_count="251">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent change, permits per 1,000 lots, and distance to the IBX (miles)</span></span>
@@ -1479,7 +1479,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="621b5d40" class="cell" data-execution_count="252">
+<div id="e4400b19" class="cell" data-execution_count="252">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent change, violations per 1,000 lots, and distance to the IBX (miles)</span></span>
@@ -1653,7 +1653,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="where-did-permitting-grow-or-decline" class="level3">
 <h3 class="anchored" data-anchor-id="where-did-permitting-grow-or-decline">Where did permitting grow or decline?</h3>
-<div id="df6beffd" class="cell" data-execution_count="255">
+<div id="19423346" class="cell" data-execution_count="255">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Location of the building collapse at 1321 Flatbush Ave, Brooklyn</span></span>
@@ -2889,7 +2889,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="where-did-construction-violations-grow-or-decline" class="level3">
 <h3 class="anchored" data-anchor-id="where-did-construction-violations-grow-or-decline">Where did construction violations grow or decline?</h3>
-<div id="28404844" class="cell" data-execution_count="256">
+<div id="78801aad" class="cell" data-execution_count="256">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same choropleth for violations</span></span>
@@ -3993,7 +3993,7 @@ if (window.Jupyter !== undefined) {
 <h2 class="anchored" data-anchor-id="did-activity-change-more-near-the-ibx-than-farther-away">Did Activity Change More Near the IBX Than Farther Away?</h2>
 <section id="how-are-permits-and-violations-spread-across-the-distance-bands" class="level3">
 <h3 class="anchored" data-anchor-id="how-are-permits-and-violations-spread-across-the-distance-bands">How are permits and violations spread across the distance bands?</h3>
-<div id="45032c24" class="cell" data-execution_count="257">
+<div id="099b06b1" class="cell" data-execution_count="257">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>map_year <span class="op">=</span> <span class="dv">2025</span></span>
@@ -4058,7 +4058,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="how-many-permits-and-violations-were-recorded-each-year-in-each-band" class="level3">
 <h3 class="anchored" data-anchor-id="how-many-permits-and-violations-were-recorded-each-year-in-each-band">How many permits and violations were recorded each year in each band?</h3>
-<div id="5817d64d" class="cell" data-execution_count="258">
+<div id="4dbb4098" class="cell" data-execution_count="258">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of events per year in each band</span></span>
@@ -4133,7 +4133,7 @@ if (window.Jupyter !== undefined) {
 <p>Description of the indexing calculation that allows comparison across distance bands.</p>
 </div>
 </div>
-<div id="f48d88da" class="cell" data-execution_count="259">
+<div id="3ea863c3" class="cell" data-execution_count="259">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average yearly count before the announcement, per band</span></span>
@@ -4178,7 +4178,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="6d911be2" class="cell" data-execution_count="260">
+<div id="9b0599be" class="cell" data-execution_count="260">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>permit_counts <span class="op">=</span> permit_counts.merge(permit_base, on<span class="op">=</span><span class="st">"band"</span>)</span>
@@ -4248,7 +4248,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="d6fb60bc" class="cell" data-execution_count="261">
+<div id="0554ebe3" class="cell" data-execution_count="261">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Repeat the three steps for violation_counts (violation_base, merge, index)</span></span>
@@ -4293,7 +4293,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="22c94d89" class="cell" data-execution_count="262">
+<div id="7a02dccd" class="cell" data-execution_count="262">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>violation_counts <span class="op">=</span> violation_counts.merge(violation_base, on<span class="op">=</span><span class="st">"band"</span>)</span>
@@ -4366,7 +4366,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="did-the-near-band-pull-ahead-after-2022" class="level3">
 <h3 class="anchored" data-anchor-id="did-the-near-band-pull-ahead-after-2022">Did the Near band pull ahead after 2022?</h3>
-<div id="38e23b88" class="cell" data-execution_count="263">
+<div id="200cfa75" class="cell" data-execution_count="263">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>permit_chart <span class="op">=</span> permit_counts.hvplot.line(</span>
@@ -4467,7 +4467,7 @@ if (window.Jupyter !== undefined) {
 })(window);</script>
 </div>
 </div>
-<div id="275f3537" class="cell" data-execution_count="265">
+<div id="16a62a58" class="cell" data-execution_count="265">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build violation_final the same way</span></span>
@@ -4568,7 +4568,7 @@ if (window.Jupyter !== undefined) {
 })(window);</script>
 </div>
 </div>
-<div id="fe9263e4" class="cell" data-execution_count="266">
+<div id="349c037b" class="cell" data-execution_count="266">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Side by side </span></span>
@@ -4667,7 +4667,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="does-the-result-hold-without-the-covid-years-in-the-baseline" class="level3">
 <h3 class="anchored" data-anchor-id="does-the-result-hold-without-the-covid-years-in-the-baseline">Does the result hold without the COVID years in the baseline?</h3>
-<div id="3d6c19de" class="cell" data-execution_count="267">
+<div id="b870837e" class="cell" data-execution_count="267">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pre-COVID baseline: average yearly count in 2017-2019, per band</span></span>
@@ -4710,7 +4710,7 @@ Violations: average index 2022-2025
 2    Near   63.0        59.1</code></pre>
 </div>
 </div>
-<div id="5213e50c" class="cell" data-execution_count="268">
+<div id="a767147f" class="cell" data-execution_count="268">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same y-axis for all four trend charts (pre-2022 and 2017-2019 baselines)</span></span>

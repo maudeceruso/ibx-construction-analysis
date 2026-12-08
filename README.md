@@ -74,5 +74,7 @@ The website is built with [Quarto](https://quarto.org/) from the notebooks' save
 ```bash
 python build_pages.py    # copy the notebooks' code cells and outputs into the website pages
 python verify_pages.py   # check that every code block matches the notebooks
+rm -rf ../docs           # clear the old site (Quarto doesn't clean folders outside website/)
 quarto render            # render the site into ../docs
+touch ../docs/.nojekyll  # GitHub Pages needs this file for Quarto sites
 ```

@@ -431,7 +431,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="building-the-baseline-datasets">Building the Baseline Datasets</h2>
 <section id="environment-setup" class="level3">
 <h3 class="anchored" data-anchor-id="environment-setup">Environment setup</h3>
-<div id="f2f1eb47" class="cell" data-execution_count="1">
+<div id="bcc860a2" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -443,14 +443,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="786fb9da" class="cell" data-execution_count="2">
+<div id="8c536e09" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Folder for saved downloads, so each dataset only gets downloaded once</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> Path(<span class="st">"data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="read-datasets" class="level3">
 <h3 class="anchored" data-anchor-id="read-datasets">Read datasets</h3>
-<div id="f63028e0" class="cell" data-execution_count="3">
+<div id="29e98370" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DOB NOW approved permits </span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>permits <span class="op">=</span> pd.read_parquet(data_dir <span class="op">/</span> <span class="st">"dob_approved_permits_bk_qn_2017.parquet"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -768,7 +768,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="55b63ca9" class="cell" data-execution_count="4">
+<div id="701af991" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DOB BIS approved permits</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>bis <span class="op">=</span> pd.read_parquet(data_dir <span class="op">/</span> <span class="st">"dob_permit_issuance_bis_bk_qn_2017.parquet"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -924,7 +924,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="181f6345" class="cell" data-execution_count="5">
+<div id="682f716c" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DOB ecb violations</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>violations <span class="op">=</span> pd.read_parquet(data_dir <span class="op">/</span> <span class="st">"dob_ecb_violations_bk_qn_2017.parquet"</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1197,7 +1197,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="check-for-duplicate-permit-records" class="level3">
 <h3 class="anchored" data-anchor-id="check-for-duplicate-permit-records">Check for duplicate permit records</h3>
-<div id="be5de236" class="cell" data-execution_count="6">
+<div id="6801d904" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. No duplicate rows from downloading: every row's Open Data ID should be unique</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"DOB NOW rows unique:"</span>, permits[<span class="st">":id"</span>].is_unique)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"BIS rows unique:"</span>, bis[<span class="st">":id"</span>].is_unique)</span>
@@ -1225,7 +1225,7 @@ Job IDs in both systems: 0</code></pre>
 </section>
 <section id="drop-duplicate-permit-records" class="level3">
 <h3 class="anchored" data-anchor-id="drop-duplicate-permit-records">Drop duplicate permit records</h3>
-<div id="cb6d15e7" class="cell" data-execution_count="7">
+<div id="b6bab461" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop the duplicate initial permits counted above (renewal rows stay for now; only initial permits are kept later)</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>bis_rows_before, permit_rows_before <span class="op">=</span> <span class="bu">len</span>(bis), <span class="bu">len</span>(permits)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1238,7 +1238,7 @@ Job IDs in both systems: 0</code></pre>
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>bis <span class="op">=</span> bis.drop(bis[bis_dupes].index)</span>
 <span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>permits <span class="op">=</span> permits.drop(permits[now_dupes].index)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="d8ef3b54" class="cell" data-execution_count="8">
+<div id="3920e8e7" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rows before and after dropping duplicates</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>dedup_summary <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dataset"</span>: [<span class="st">"DOB BIS permits"</span>, <span class="st">"DOB NOW permits"</span>],</span>
@@ -1285,7 +1285,7 @@ Job IDs in both systems: 0</code></pre>
 </section>
 <section id="add-boro-code-for-dob-permits" class="level3">
 <h3 class="anchored" data-anchor-id="add-boro-code-for-dob-permits">Add ‘boro’ code for DOB permits</h3>
-<div id="8a782131" class="cell" data-execution_count="9">
+<div id="ec521099" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Change borough code to match the ECB violations 'boro' column (stored as text: '3' = Brooklyn, '4' = Queens)</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>permits[<span class="st">"boro"</span>] <span class="op">=</span> permits[<span class="st">"borough"</span>].<span class="bu">map</span>({<span class="st">"Brooklyn"</span>: <span class="st">"3"</span>, <span class="st">"Queens"</span>: <span class="st">"4"</span>})</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pd.option_context(<span class="st">"display.max_columns"</span>, <span class="va">None</span>):</span>
@@ -1604,14 +1604,14 @@ Job IDs in both systems: 0</code></pre>
 </div>
 </div>
 </div>
-<div id="aac85f36" class="cell" data-execution_count="10">
+<div id="182fb0ad" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Change borough code to match the ECB violations 'boro' column (stored as text: '3' = Brooklyn, '4' = Queens)</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>bis[<span class="st">"boro"</span>] <span class="op">=</span> bis[<span class="st">"borough"</span>].<span class="bu">map</span>({<span class="st">"BROOKLYN"</span>: <span class="st">"3"</span>, <span class="st">"QUEENS"</span>: <span class="st">"4"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="building-a-common-bbl" class="level3">
 <h3 class="anchored" data-anchor-id="building-a-common-bbl">Building a common ‘BBL’</h3>
-<div id="d0983e11" class="cell" data-execution_count="11">
+<div id="a91dc5cf" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># BBL = boro (1 digit) + block (5 digits) + lot (4 digits); pad with leading zeros so every BBL is 10 digits</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>permits[<span class="st">"constructed_bbl"</span>] <span class="op">=</span> (</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    permits[<span class="st">"boro"</span>]</span>
@@ -1682,7 +1682,7 @@ Job IDs in both systems: 0</code></pre>
 </div>
 </div>
 </div>
-<div id="c8560919" class="cell" data-execution_count="12">
+<div id="c71834ab" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># BBL = boro (1 digit) + block (5 digits) + lot (4 digits); pad with leading zeros so every BBL is 10 digits</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>bis[<span class="st">"constructed_bbl"</span>] <span class="op">=</span> (</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    bis[<span class="st">"boro"</span>] </span>
@@ -1690,7 +1690,7 @@ Job IDs in both systems: 0</code></pre>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> bis[<span class="st">"lot"</span>].<span class="bu">str</span>.zfill(<span class="dv">4</span>).<span class="bu">str</span>[<span class="op">-</span><span class="dv">4</span>:]</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="c1979eba" class="cell" data-execution_count="13">
+<div id="9a6d5193" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># BBL = boro (1 digit) + block (5 digits) + lot (4 digits); pad with leading zeros so every BBL is 10 digits</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Some lots have an extra leading zero (e.g. '00015'), so keep only the last 4 characters</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>violations[<span class="st">"constructed_bbl"</span>] <span class="op">=</span> (</span>
@@ -1762,7 +1762,7 @@ Job IDs in both systems: 0</code></pre>
 <h2 class="anchored" data-anchor-id="measures-of-permitting-activity-and-construction-violations">Measures of Permitting Activity and Construction Violations</h2>
 <section id="initial-permits-only-bis-dob-now" class="level3">
 <h3 class="anchored" data-anchor-id="initial-permits-only-bis-dob-now">Initial permits only (BIS + DOB NOW)</h3>
-<div id="25e6c734" class="cell" data-execution_count="14">
+<div id="51bbffea" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep only initial permits (exclude renewals for the same job); duplicates were already dropped</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>bis_init <span class="op">=</span> bis.loc[bis[<span class="st">"filing_status"</span>] <span class="op">==</span> <span class="st">"INITIAL"</span>]</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>now_init <span class="op">=</span> permits.loc[permits[<span class="st">"filing_reason"</span>] <span class="op">==</span> <span class="st">"Initial Permit"</span>]</span>
@@ -1877,7 +1877,7 @@ Job IDs in both systems: 0</code></pre>
 </section>
 <section id="construction-related-violation-types" class="level3">
 <h3 class="anchored" data-anchor-id="construction-related-violation-types">Construction-related violation types</h3>
-<div id="0d7ec6db" class="cell" data-execution_count="15">
+<div id="51a65abb" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep violation types tied to construction and development</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>construction_types <span class="op">=</span> [<span class="st">"Construction"</span>, <span class="st">"Zoning"</span>, <span class="st">"Site Safety"</span>]</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>keep_cols <span class="op">=</span> [<span class="st">"isn_dob_bis_extract"</span>, <span class="st">"violation_type"</span>, <span class="st">"issue_date"</span>, <span class="st">"boro"</span>, <span class="st">"block"</span>,</span>
@@ -1912,7 +1912,7 @@ dtype: int64</code></pre>
 <h2 class="anchored" data-anchor-id="assigning-each-record-one-mappluto-bbl">Assigning Each Record One MapPLUTO BBL</h2>
 <section id="mappluto-lots-for-brooklyn-and-queens" class="level3">
 <h3 class="anchored" data-anchor-id="mappluto-lots-for-brooklyn-and-queens">MapPLUTO lots for Brooklyn and Queens</h3>
-<div id="fb55fe76" class="cell" data-execution_count="16">
+<div id="6aa3f2dd" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the MapPLUTO shapefile</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>pluto_path <span class="op">=</span> data_dir <span class="op">/</span> <span class="st">"nyc_mappluto_26v3_shp"</span> <span class="op">/</span> <span class="st">"MapPLUTO.shp"</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>pluto <span class="op">=</span> gpd.read_file(pluto_path)</span>
@@ -1920,12 +1920,12 @@ dtype: int64</code></pre>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep Brooklyn and Queens lots only</span></span>
 <span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>pluto <span class="op">=</span> pluto.loc[pluto[<span class="st">"Borough"</span>].isin([<span class="st">"BK"</span>, <span class="st">"QN"</span>])].copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="77803adb" class="cell" data-execution_count="17">
+<div id="fb3ecefa" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Match BBL to DOB format (string)</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>pluto[<span class="st">"bbl"</span>] <span class="op">=</span> pluto[<span class="st">"BBL"</span>].astype(<span class="st">"int64"</span>).astype(<span class="bu">str</span>)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>pluto <span class="op">=</span> pluto[[<span class="st">"bbl"</span>, <span class="st">"Borough"</span>, <span class="st">"Block"</span>, <span class="st">"Lot"</span>, <span class="st">"LandUse"</span>, <span class="st">"UnitsRes"</span>, <span class="st">"geometry"</span>]] <span class="co"># keep useful columns</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="ae12437f" class="cell" data-execution_count="18">
+<div id="3c6b47ec" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># List of MapPLUTO BBLs to test DOB bbls against with .isin()</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>pluto_bbls <span class="op">=</span> pluto[<span class="st">"bbl"</span>].tolist()</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(pluto)<span class="sc">}</span><span class="ss"> lots, CRS: </span><span class="sc">{</span>pluto<span class="sc">.</span>crs<span class="sc">}</span><span class="ss">"</span>) <span class="co"># in ny stateplane coordinate system (ft)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1936,7 +1936,7 @@ dtype: int64</code></pre>
 </section>
 <section id="address-placeholder-values-for-missing-bin-or-bbl-data" class="level3">
 <h3 class="anchored" data-anchor-id="address-placeholder-values-for-missing-bin-or-bbl-data">Address placeholder values for missing BIN or BBL data</h3>
-<div id="233b4b8e" class="cell" data-execution_count="19">
+<div id="835aedc3" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Blank out placeholder values so they can't match anything</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>placeholder_bins <span class="op">=</span> [<span class="st">"3000000"</span>, <span class="st">"4000000"</span>] <span class="co"># stand-in values DOB uses for properties without building IDs (e.g. vacant land); could interfere with matching BBLs down the line </span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1948,7 +1948,7 @@ dtype: int64</code></pre>
 </section>
 <section id="sequential-bbl-matching" class="level3">
 <h3 class="anchored" data-anchor-id="sequential-bbl-matching">Sequential BBL matching</h3>
-<div id="18d0ad98" class="cell" data-execution_count="20">
+<div id="f7cb7546" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Start both tables with empty bbl and bbl_source columns</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> df <span class="kw">in</span> [permit_events, violation_events]:</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">"bbl"</span>] <span class="op">=</span> pd.Series(np.nan, index<span class="op">=</span>df.index, dtype<span class="op">=</span><span class="st">"object"</span>)</span>
@@ -1968,7 +1968,7 @@ dtype: int64</code></pre>
 </section>
 <section id="fill-in-remaining-empty-bbl-records-using-bin" class="level3">
 <h3 class="anchored" data-anchor-id="fill-in-remaining-empty-bbl-records-using-bin">Fill in remaining empty BBL records using BIN</h3>
-<div id="1c512a59" class="cell" data-execution_count="21">
+<div id="08aeec52" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Building (BIN) -&gt; most common matched BBL, using both datasets together</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>matched <span class="op">=</span> pd.concat([permit_events[[<span class="st">"bin"</span>, <span class="st">"bbl"</span>]], violation_events[[<span class="st">"bin"</span>, <span class="st">"bbl"</span>]]]).dropna()</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2062,7 +2062,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="b9069a96" class="cell" data-execution_count="22">
+<div id="d8994fb5" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Lookup table: keep the most common BBL for each BIN (ties go to the lower BBL)</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>bin_to_bbl <span class="op">=</span> (</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    bin_bbl_counts.sort_values([<span class="st">"size"</span>, <span class="st">"bbl"</span>], ascending<span class="op">=</span>[<span class="va">False</span>, <span class="va">True</span>]) <span class="co"># ascending = TRUE for 'bbl' consistent rule for tiebreaking </span></span>
@@ -2071,7 +2071,7 @@ dtype: int64</code></pre>
 <span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>bin_to_bbl <span class="op">=</span> bin_to_bbl[[<span class="st">"bin"</span>, <span class="st">"bin_bbl"</span>]] <span class="co"># dropping size column</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cf4468e0" class="cell" data-execution_count="23">
+<div id="51847805" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Permits: replace missing BBLs with the BBL their BIN is paired with in the lookup table</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>permit_events <span class="op">=</span> permit_events.merge(bin_to_bbl, on<span class="op">=</span><span class="st">"bin"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>fill <span class="op">=</span> permit_events[<span class="st">"bbl"</span>].isna() <span class="op">&amp;</span> permit_events[<span class="st">"bin_bbl"</span>].notna()</span>
@@ -2086,7 +2086,7 @@ dtype: int64</code></pre>
 <span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>violation_events.loc[fill, <span class="st">"bbl_source"</span>] <span class="op">=</span> <span class="st">"bin"</span></span>
 <span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>violation_events <span class="op">=</span> violation_events.drop(columns<span class="op">=</span>[<span class="st">"bin_bbl"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="a0514ba4" class="cell" data-execution_count="24">
+<div id="d2259e3c" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Look at counts of each bbl_source in both DOB dataframes</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, df <span class="kw">in</span> [(<span class="st">"Permits"</span>, permit_events), (<span class="st">"Violations"</span>, violation_events)]:</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name)</span>

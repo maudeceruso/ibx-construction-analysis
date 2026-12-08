@@ -301,7 +301,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <section id="imports" class="level3">
 <h3 class="anchored" data-anchor-id="imports">Imports</h3>
-<div id="309ec4af" class="cell" data-execution_count="230">
+<div id="32e051c9" class="cell" data-execution_count="230">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -981,7 +981,7 @@ if (window.Jupyter !== undefined) {
 <p>What goes into the clustering: construction-related violations within 1½ miles of the IBX (Near and Middle bands), one point per lot per period, so a lot with many violations counts once.</p>
 </div>
 </div>
-<div id="3e52b580" class="cell" data-execution_count="269">
+<div id="ea4839e8" class="cell" data-execution_count="269">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construction violations in the study area (Near + Middle: within 1 1/2 miles of the IBX)</span></span>
@@ -1025,7 +1025,7 @@ if (window.Jupyter !== undefined) {
 <p>What the two settings mean: eps = 500 ft (about two short blocks) is the neighborhood radius, and min_samples = 15 is how many violation lots within that radius make a cluster core.</p>
 </div>
 </div>
-<div id="ca42bcf2" class="cell" data-execution_count="270">
+<div id="6b9f9e55" class="cell" data-execution_count="270">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> <span class="dv">500</span>  <span class="co"># feet: about two short blocks</span></span>
@@ -1048,7 +1048,7 @@ if (window.Jupyter !== undefined) {
 <p>Why both periods use the same settings, so the number and location of clusters can be compared fairly.</p>
 </div>
 </div>
-<div id="1cd62950" class="cell" data-execution_count="271">
+<div id="76b90e9d" class="cell" data-execution_count="271">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same settings for both periods, so the results are comparable</span></span>
@@ -1078,7 +1078,7 @@ Name: label, dtype: int64</code></pre>
 <h2 class="anchored" data-anchor-id="did-hotspots-of-risky-construction-shift-toward-the-ibx">Did Hotspots of Risky Construction Shift Toward the IBX?</h2>
 <section id="where-were-the-clusters-in-each-period" class="level3">
 <h3 class="anchored" data-anchor-id="where-were-the-clusters-in-each-period">Where were the clusters in each period?</h3>
-<div id="5e6fdaed" class="cell" data-execution_count="272">
+<div id="548f77ae" class="cell" data-execution_count="272">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>))</span>
@@ -1130,7 +1130,7 @@ Name: label, dtype: int64</code></pre>
 </section>
 <section id="are-violation-sites-near-the-ibx-more-likely-to-be-part-of-a-hotspot" class="level3">
 <h3 class="anchored" data-anchor-id="are-violation-sites-near-the-ibx-more-likely-to-be-part-of-a-hotspot">Are violation sites near the IBX more likely to be part of a hotspot?</h3>
-<div id="c7242bb0" class="cell" data-execution_count="273">
+<div id="2661227a" class="cell" data-execution_count="273">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clustered lots only (drop noise)</span></span>
@@ -1219,7 +1219,7 @@ Name: label, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="a5fee578" class="cell" data-execution_count="274">
+<div id="0e36bfd2" class="cell" data-execution_count="274">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Share of violation lots in a cluster, Near vs. Middle band, paired by period</span></span>
@@ -1332,7 +1332,7 @@ Name: label, dtype: int64</code></pre>
 </section>
 <section id="do-the-results-depend-on-the-cluster-settings" class="level3">
 <h3 class="anchored" data-anchor-id="do-the-results-depend-on-the-cluster-settings">Do the results depend on the cluster settings?</h3>
-<div id="a03d9d81" class="cell" data-execution_count="275">
+<div id="f63a9b74" class="cell" data-execution_count="275">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Try several parameter combinations on each period and collect the results in one table</span></span>
@@ -1435,7 +1435,7 @@ Name: label, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="d64e5e38" class="cell" data-execution_count="276">
+<div id="ae5cfa47" class="cell" data-execution_count="276">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The four measures side by side: one pair of bars (before / after) for each setting</span></span>
@@ -1564,7 +1564,7 @@ Name: label, dtype: int64</code></pre>
 <h2 class="anchored" data-anchor-id="where-did-clusters-appear-persist-or-disappear-along-the-line">Where Did Clusters Appear, Persist or Disappear Along the Line?</h2>
 <section id="preparing-the-map-layers" class="level3">
 <h3 class="anchored" data-anchor-id="preparing-the-map-layers">Preparing the map layers</h3>
-<div id="129088fa" class="cell" data-execution_count="279">
+<div id="7c8300eb" class="cell" data-execution_count="279">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clustered lots as points</span></span>
@@ -1654,7 +1654,7 @@ Name: label, dtype: int64</code></pre>
 </section>
 <section id="clusters-before-and-after-the-announcement" class="level3">
 <h3 class="anchored" data-anchor-id="clusters-before-and-after-the-announcement">Clusters before and after the announcement</h3>
-<div id="01e3eb04" class="cell" data-execution_count="280">
+<div id="d1c885b3" class="cell" data-execution_count="280">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># IBX route first: it sets the map's starting view</span></span>
