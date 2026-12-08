@@ -1,0 +1,34 @@
+# --- Data too large for GitHub, or recreated by the notebooks (see README) ---
+data/nyc_mappluto_26v3_shp/
+data/nyc_mappluto_26v3_shp.zip
+data/pluto_lots_ibx.gpkg
+data/dob_*.parquet
+
+# --- Outputs and caches recreated by the notebooks ---
+cache/
+maps/
+presentation_figures/
+website/docs/
+website/.quarto/
+website/**/*.html
+website/site_libs/
+website/**/*_files/
+.quarto/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+__pycache__/
+
+# --- Drafts, notes and personal files ---
+01_*.ipynb
+01_*.pdf
+website.ipynb
+*.chat
+*.pptx
+~$*
+*.zip
+IBX_analysis_options.pdf
+Webiste Plan.docx
+
+# --- System and tool files ---
+.DS_Store
+.claude/

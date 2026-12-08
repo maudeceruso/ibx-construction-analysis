@@ -1,0 +1,109 @@
+/*-- scss:defaults --*/
+
+// Project palette (Website Plan)
+$copper:     #B17A5B;
+$forest:     #2C3932;
+$sand:       #CEBA80;
+$plum:       #4E364F;
+$taupe:      #7A7567;
+$deep-teal:  #364F4A;
+$periwinkle: #96A3C4;
+$sage:       #C2CFBB;
+
+// Light tints of the palette for backgrounds
+$paper:      #FAF8F2;   // warm off-white, tinted toward $sand
+$sage-tint:  #EDF1E9;   // $sage lightened
+
+$primary:   $deep-teal;
+$secondary: $taupe;
+$success:   $deep-teal;
+$info:      $periwinkle;
+$warning:   $sand;
+$danger:    $copper;
+$light:     $sage-tint;
+$dark:      $forest;
+
+$body-bg:    $paper;
+$body-color: $forest;
+$headings-color: $forest;
+
+$link-color: $copper;
+$link-hover-color: $plum;
+
+$sidebar-bg: $sage-tint;
+$sidebar-fg: $forest;
+$sidebar-hover-color: $copper;
+$sidebar-active-color: $plum;
+
+$toc-color: $taupe;
+$toc-active-border: $copper;
+
+$footer-bg: $forest;
+$footer-fg: $sage;
+
+$code-color: $plum;
+$code-block-bg: #F2EFE6;
+$code-block-border-color: $sage;
+
+$callout-color-note: $periwinkle;
+$callout-color-tip: $deep-teal;
+$callout-color-warning: $sand;
+$callout-color-important: $copper;
+
+/*-- scss:rules --*/
+
+h1, .title {
+  color: $forest;
+}
+
+h2 {
+  border-bottom: 2px solid $sand;
+  padding-bottom: 0.25rem;
+  margin-top: 2.5rem;
+}
+
+h3 {
+  color: $deep-teal;
+}
+
+.subtitle {
+  color: $taupe;
+}
+
+// Sidebar title and section headers
+.sidebar-title {
+  color: $forest;
+  font-weight: 700;
+}
+
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text {
+  font-weight: 600;
+}
+
+// Code-fold toggle
+details.code-fold > summary {
+  color: $deep-teal;
+  font-weight: 600;
+}
+
+// Homepage hero image and author block
+.hero-image img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.author-block {
+  border-left: 4px solid $copper;
+  padding: 0.5rem 1rem;
+  background-color: $sage-tint;
+  border-radius: 0 6px 6px 0;
+}
+
+.quarto-figure figcaption {
+  text-align: center;
+  color: $taupe;
+}
+
+.nav-footer a {
+  color: $sand;
+}

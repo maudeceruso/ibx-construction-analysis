@@ -1,0 +1,28 @@
+---
+title: "Background"
+---
+
+## In this section
+
+::: {.callout-tip}
+## To write
+Short description of what this section does.
+:::
+
+## The Flatbush Building Collapse
+
+![The collapsed building at 1321 Flatbush Avenue, Brooklyn. Photo: Catalina Gonella / Gothamist.](images/flatbush_collapse.png){fig-alt="A building with its outer wall torn away, exposing apartment rooms, a stairwell and belongings on several floors" width="85%"}
+
+::: {.callout-tip}
+## To write
+Description of the recent Flatbush building collapse and its main causes.
+:::
+
+## The Interborough Express
+
+![Planned Interborough Express route and stations, from Brooklyn Army Terminal to Roosevelt Avenue. Map: Regional Plan Association.](images/IBX-map-5-2026-RPA.png){fig-alt="Map of the planned Interborough Express light rail route through Brooklyn and Queens, with its stations and subway connections" width="80%"}
+
+::: {.callout-tip}
+## To write
+Description of the Interborough Express line.
+:::

@@ -1,0 +1,23 @@
+---
+title: "Methods"
+---
+
+## In this section
+
+::: {.callout-tip}
+## To write
+Short description of what this section does.
+:::
+
+## Research Questions
+
+::: {.callout-tip}
+## To write
+Main research questions.
+:::
+
+## Sections
+
+- [Data Collection](data-collection.ipynb)
+- [Data Preparation](data-preparation.ipynb)
+- [Feature Engineering](feature-engineering.ipynb)

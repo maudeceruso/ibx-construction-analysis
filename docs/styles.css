@@ -1,0 +1,26 @@
+/* css styles */
+
+/* Wide dataframes and interactive maps scroll inside the page column */
+.cell-output-display {
+  overflow-x: auto;
+}
+
+/* Legend box under a preview table */
+.table-legend {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border-left: 3px solid #CEBA80;
+  background-color: #F2EFE6;
+  font-size: 0.85rem;
+}
+
+.table-legend p,
+.table-legend ul {
+  margin-bottom: 0.3rem;
+}
+
+.cell-output-display table td,
+.cell-output-display table th {
+  white-space: nowrap;
+  font-size: 0.85rem;
+}

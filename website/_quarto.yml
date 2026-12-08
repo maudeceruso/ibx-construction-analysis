@@ -1,0 +1,64 @@
+project:
+  type: website
+  output-dir: ../docs     # GitHub Pages: publish from the /docs folder at the top of the repository
+  render:
+    - "*.qmd"
+    - "methods/*.ipynb"
+    - "analysis/*.ipynb"
+
+website:
+  title: "Building Along the IBX"
+  site-url: "https://maudeceruso.github.io/ibx-construction-analysis/"
+  repo-url: "https://github.com/maudeceruso/ibx-construction-analysis"
+  page-navigation: true
+  bread-crumbs: true
+  sidebar:
+    style: "docked"
+    pinned: true
+    align: center
+    search: true
+    collapse-level: 2
+    tools:
+      - icon: github
+        href: https://github.com/maudeceruso/ibx-construction-analysis
+        text: "GitHub repository"
+    contents:
+      - href: index.qmd
+        text: Home
+      - href: background.qmd
+        text: Background
+      - section: "Methods"
+        href: methods/index.qmd
+        contents:
+          - href: methods/data-collection.ipynb
+            text: Data Collection
+          - href: methods/data-preparation.ipynb
+            text: Data Preparation
+          - href: methods/feature-engineering.ipynb
+            text: Feature Engineering
+      - section: "Analysis"
+        contents:
+          - href: analysis/permits.ipynb
+            text: "Permitting Activity and Risky Construction: Exploratory Analysis"
+          - href: analysis/violations.ipynb
+            text: "Risky Construction Sites: Cluster Analysis"
+      - href: conclusion.qmd
+        text: Conclusion
+
+  page-footer:
+    left: "Maude Ceruso, 2026 · MUSA 5500: Geospatial Data Science in Python"
+    right: "Built with [Quarto](https://quarto.org/)"
+
+format:
+  html:
+    theme: [cosmo, custom.scss]
+    css: styles.css
+    toc: true
+    toc-location: right
+    toc-depth: 3
+    code-fold: true       # Methods pages turn this off in their own front matter
+    code-summary: "Show Code"
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    fig-align: center
