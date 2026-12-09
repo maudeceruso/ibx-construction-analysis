@@ -281,19 +281,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="in-this-section" class="level2">
 <h2 class="anchored" data-anchor-id="in-this-section">In this section</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>To write
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Short description of what this section does.</p>
-</div>
-</div>
+<p>This page builds the measures used in the analysis. The distance between each tax lot and the future IBX line was measured and the lots were re-classified into three distance bands (Near, within ½ mile; Middle, ½ to 1½ miles; Far, beyond 1½ miles). The analysis seeks to uncover how activity has changed over time, so two study periods were defined: the four-year period prior to the announcement in 2022 (2018-2021) and the four-year period after (2022-2025). Lastly, the permits and violations were spatially joined to census tracts to enable comparison across neighborhoods.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -403,7 +391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="distance-bands">Distance Bands</h2>
 <section id="ibx-route-from-openstreetmap" class="level3">
 <h3 class="anchored" data-anchor-id="ibx-route-from-openstreetmap">IBX route from OpenStreetMap</h3>
-<div id="429d5666" class="cell" data-execution_count="25">
+<div id="517a35e9" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cache OpenStreetMap downloads so rerunning doesn't query the server again</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ox.settings.use_cache <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ox.settings.log_console <span class="op">=</span> <span class="va">False</span></span>
@@ -435,7 +423,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Length: 20.2 miles</code></pre>
 </div>
 </div>
-<div id="c2f328aa" class="cell" data-execution_count="27">
+<div id="5bbdb737" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Brooklyn and Queens boundaries from NYC Open Data, for reference</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>boroughs <span class="op">=</span> gpd.read_file(<span class="st">"https://data.cityofnewyork.us/resource/gthc-hcne.geojson"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>boroughs <span class="op">=</span> boroughs.loc[boroughs[<span class="st">"boroname"</span>].isin([<span class="st">"Brooklyn"</span>, <span class="st">"Queens"</span>])].to_crs(pluto.crs)</span>
@@ -461,17 +449,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="distance-from-each-lot-to-the-ibx-and-band-assignment" class="level3">
 <h3 class="anchored" data-anchor-id="distance-from-each-lot-to-the-ibx-and-band-assignment">Distance from each lot to the IBX and band assignment</h3>
-<div id="88c41a6f" class="cell" data-execution_count="28">
+<div id="c116ba07" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Distance (feet, EPSG:2263) from each lot's centroid to the line</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>pluto[<span class="st">"dist_ft"</span>] <span class="op">=</span> pluto.geometry.centroid.distance(ibx_line)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="20d7ee33" class="cell" data-execution_count="29">
+<div id="bb180a4b" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Group distances into bands: Near (within 1/2 mile), Middle (1/2 to 1 1/2 miles), Far (beyond)</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>pluto[<span class="st">"band"</span>] <span class="op">=</span> <span class="st">"Far"</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>pluto.loc[pluto[<span class="st">"dist_ft"</span>] <span class="op">&lt;=</span> <span class="dv">7920</span>, <span class="st">"band"</span>] <span class="op">=</span> <span class="st">"Middle"</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>pluto.loc[pluto[<span class="st">"dist_ft"</span>] <span class="op">&lt;=</span> <span class="dv">2640</span>, <span class="st">"band"</span>] <span class="op">=</span> <span class="st">"Near"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="735976ef" class="cell" data-execution_count="30">
+<div id="cf397f16" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Attach distance and band to every matched event by looking up each event's BBL</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>permit_events <span class="op">=</span> permit_events.merge(pluto[[<span class="st">"bbl"</span>, <span class="st">"dist_ft"</span>, <span class="st">"band"</span>]], on<span class="op">=</span><span class="st">"bbl"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>violation_events <span class="op">=</span> violation_events.merge(pluto[[<span class="st">"bbl"</span>, <span class="st">"dist_ft"</span>, <span class="st">"band"</span>]], on<span class="op">=</span><span class="st">"bbl"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
@@ -488,7 +476,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="save-the-cleaned-files" class="level3">
 <h3 class="anchored" data-anchor-id="save-the-cleaned-files">Save the cleaned files</h3>
-<div id="7408bee0" class="cell" data-execution_count="32">
+<div id="150770e0" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>permits_clean <span class="op">=</span> permit_events.dropna(subset<span class="op">=</span>[<span class="st">"bbl"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>violations_clean <span class="op">=</span> violation_events.dropna(subset<span class="op">=</span>[<span class="st">"bbl"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -509,7 +497,7 @@ Violations: kept 304470 of 309077</code></pre>
 </section>
 <section id="permit-records-at-each-cleaning-step" class="level3">
 <h3 class="anchored" data-anchor-id="permit-records-at-each-cleaning-step">Permit records at each cleaning step</h3>
-<div id="c2991dc2" class="cell" data-execution_count="33">
+<div id="b2bb98bb" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Permit records at each cleaning step, by system</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>bis_initial_all <span class="op">=</span> <span class="bu">len</span>(bis_initial) <span class="op">+</span> bis_dupes.<span class="bu">sum</span>()  <span class="co"># initial permits before dropping duplicates</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>now_initial_all <span class="op">=</span> <span class="bu">len</span>(now_initial) <span class="op">+</span> now_dupes.<span class="bu">sum</span>()</span>
@@ -620,7 +608,7 @@ Violations: kept 304470 of 309077</code></pre>
 </section>
 <section id="violation-records-at-each-cleaning-step" class="level3">
 <h3 class="anchored" data-anchor-id="violation-records-at-each-cleaning-step">Violation records at each cleaning step</h3>
-<div id="cdffdac9" class="cell" data-execution_count="34">
+<div id="07f93710" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Violation records at each cleaning step</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>violation_steps <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"step"</span>: [</span>
@@ -689,7 +677,7 @@ Violations: kept 304470 of 309077</code></pre>
 <h2 class="anchored" data-anchor-id="time-scope">Time Scope</h2>
 <section id="study-periods" class="level3">
 <h3 class="anchored" data-anchor-id="study-periods">Study periods</h3>
-<div id="f31e41d9" class="cell" data-execution_count="236">
+<div id="9b129571" class="cell" data-execution_count="236">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>announce_year <span class="op">=</span> <span class="dv">2022</span>  </span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>last_full_year <span class="op">=</span> <span class="dv">2025</span>  <span class="co"># 2026 is incomplete</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -697,7 +685,7 @@ Violations: kept 304470 of 309077</code></pre>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>pre_years <span class="op">=</span> (<span class="dv">2018</span>, <span class="dv">2021</span>)</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>post_years <span class="op">=</span> (<span class="dv">2022</span>, <span class="dv">2025</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="9b8341d0" class="cell" data-execution_count="237">
+<div id="b95a0a7d" class="cell" data-execution_count="237">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep complete years records only</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>permits_yr <span class="op">=</span> permits.loc[permits[<span class="st">"year"</span>] <span class="op">&lt;=</span> last_full_year]</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>violations_yr <span class="op">=</span> violations.loc[violations[<span class="st">"year"</span>] <span class="op">&lt;=</span> last_full_year]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -705,7 +693,7 @@ Violations: kept 304470 of 309077</code></pre>
 </section>
 <section id="records-by-distance-band" class="level3">
 <h3 class="anchored" data-anchor-id="records-by-distance-band">Records by distance band</h3>
-<div id="fdad3b31" class="cell" data-execution_count="238">
+<div id="9589d30b" class="cell" data-execution_count="238">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Permits and violations in each distance band (complete years only)</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>permit_band <span class="op">=</span> permits_yr.groupby(<span class="st">"band"</span>, as_index<span class="op">=</span><span class="va">False</span>).size().rename(columns<span class="op">=</span>{<span class="st">"size"</span>: <span class="st">"permits"</span>})</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>violation_band <span class="op">=</span> violations_yr.groupby(<span class="st">"band"</span>, as_index<span class="op">=</span><span class="va">False</span>).size().rename(columns<span class="op">=</span>{<span class="st">"size"</span>: <span class="st">"violations"</span>})</span>
@@ -754,7 +742,7 @@ Violations: kept 304470 of 309077</code></pre>
 </section>
 <section id="records-before-and-after-the-announcement" class="level3">
 <h3 class="anchored" data-anchor-id="records-before-and-after-the-announcement">Records before and after the announcement</h3>
-<div id="306e8dfd" class="cell" data-execution_count="239">
+<div id="6f3c9b0d" class="cell" data-execution_count="239">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Permits and violations before and after the announcement</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>period_counts <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"period"</span>: [</span>
@@ -809,7 +797,7 @@ Violations: kept 304470 of 309077</code></pre>
 <h2 class="anchored" data-anchor-id="census-tracts">Census Tracts</h2>
 <section id="census-tract-and-neighborhood-boundaries" class="level3">
 <h3 class="anchored" data-anchor-id="census-tract-and-neighborhood-boundaries">Census tract and neighborhood boundaries</h3>
-<div id="4e8b3f9e" class="cell" data-execution_count="240">
+<div id="1c57b1ed" class="cell" data-execution_count="240">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>tracts_path <span class="op">=</span> data_dir <span class="op">/</span> <span class="st">"tracts_bk_qn_residential.gpkg"</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> tracts_path.exists():</span>
@@ -837,7 +825,7 @@ Violations: kept 304470 of 309077</code></pre>
 </section>
 <section id="put-each-permit-and-violation-in-its-census-tract" class="level3">
 <h3 class="anchored" data-anchor-id="put-each-permit-and-violation-in-its-census-tract">Put each permit and violation in its census tract</h3>
-<div id="4b74a397" class="cell" data-execution_count="241">
+<div id="9294340e" class="cell" data-execution_count="241">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Attach each permit's lot coordinates, then make points</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>permit_pts <span class="op">=</span> permits_yr.merge(lot_points[[<span class="st">"bbl"</span>, <span class="st">"x"</span>, <span class="st">"y"</span>]], on<span class="op">=</span><span class="st">"bbl"</span>)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>permit_pts <span class="op">=</span> gpd.GeoDataFrame(</span>
@@ -846,11 +834,11 @@ Violations: kept 304470 of 309077</code></pre>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    crs<span class="op">=</span>lots.crs,</span>
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="91aa271e" class="cell" data-execution_count="242">
+<div id="2fe59540" class="cell" data-execution_count="242">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Spatial join permits to census tracts (only the ID is needed here)</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>permit_pts <span class="op">=</span> gpd.sjoin(permit_pts, tracts[[<span class="st">"geoid"</span>, <span class="st">"geometry"</span>]], predicate<span class="op">=</span><span class="st">"within"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="c77f2054" class="cell" data-execution_count="243">
+<div id="c708d51d" class="cell" data-execution_count="243">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Label the two equal-length periods</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>permit_pts[<span class="st">"period"</span>] <span class="op">=</span> <span class="st">"other"</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>permit_pts.loc[permit_pts[<span class="st">"year"</span>].between(pre_years[<span class="dv">0</span>], pre_years[<span class="dv">1</span>]), <span class="st">"period"</span>] <span class="op">=</span> <span class="st">"pre"</span></span>
@@ -865,7 +853,7 @@ other     59752
 Name: count, dtype: int64</code></pre>
 </div>
 </div>
-<div id="df68a84b" class="cell" data-execution_count="244">
+<div id="0571f36e" class="cell" data-execution_count="244">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same three steps for violations: lot coordinates, spatial join to tracts, period labels</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>violation_pts <span class="op">=</span> violations_yr.merge(lot_points[[<span class="st">"bbl"</span>, <span class="st">"x"</span>, <span class="st">"y"</span>]], on<span class="op">=</span><span class="st">"bbl"</span>)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>violation_pts <span class="op">=</span> gpd.GeoDataFrame(</span>
@@ -891,7 +879,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="count-permits-violations-and-lots-per-tract" class="level3">
 <h3 class="anchored" data-anchor-id="count-permits-violations-and-lots-per-tract">Count permits, violations and lots per tract</h3>
-<div id="96ad69c3" class="cell" data-execution_count="245">
+<div id="b813c86a" class="cell" data-execution_count="245">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Permits per tract in "pre" period</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>pre_counts <span class="op">=</span> (</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    permit_pts.loc[permit_pts[<span class="st">"period"</span>] <span class="op">==</span> <span class="st">"pre"</span>]</span>
@@ -943,7 +931,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="c68a606d" class="cell" data-execution_count="246">
+<div id="a69e623d" class="cell" data-execution_count="246">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Permits per tract in "post" period</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>post_counts <span class="op">=</span> (</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    permit_pts.loc[permit_pts[<span class="st">"period"</span>] <span class="op">==</span> <span class="st">"post"</span>]</span>
@@ -995,7 +983,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="7e0497de" class="cell" data-execution_count="247">
+<div id="d4b8676e" class="cell" data-execution_count="247">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Violations per tract in each period</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>violation_pre_counts <span class="op">=</span> (</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    violation_pts.loc[violation_pts[<span class="st">"period"</span>] <span class="op">==</span> <span class="st">"pre"</span>]</span>
@@ -1052,7 +1040,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="d3f69879" class="cell" data-execution_count="248">
+<div id="b198d9b0" class="cell" data-execution_count="248">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get lots per tract, to calculate and compare permit activity per 1,000 lots</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>lot_pts <span class="op">=</span> gpd.GeoDataFrame(</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    lot_points, geometry<span class="op">=</span>gpd.points_from_xy(lot_points[<span class="st">"x"</span>], lot_points[<span class="st">"y"</span>]), crs<span class="op">=</span>lots.crs</span>
@@ -1111,7 +1099,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="merge-the-counts-onto-the-tracts" class="level3">
 <h3 class="anchored" data-anchor-id="merge-the-counts-onto-the-tracts">Merge the counts onto the tracts</h3>
-<div id="5c41b215" class="cell" data-execution_count="249">
+<div id="93eddd4a" class="cell" data-execution_count="249">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge onto the tract polygons with how="left" to keep tracts with no permits</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>tract_change <span class="op">=</span> tracts.merge(pre_counts, on<span class="op">=</span><span class="st">"geoid"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>tract_change <span class="op">=</span> tract_change.merge(post_counts, on<span class="op">=</span><span class="st">"geoid"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
@@ -1191,7 +1179,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="07b1ec5f" class="cell" data-execution_count="250">
+<div id="c61c5955" class="cell" data-execution_count="250">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same merge for violations, with the lots per tract from above</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>violation_change <span class="op">=</span> tracts.merge(violation_pre_counts, on<span class="op">=</span><span class="st">"geoid"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>violation_change <span class="op">=</span> violation_change.merge(violation_post_counts, on<span class="op">=</span><span class="st">"geoid"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>

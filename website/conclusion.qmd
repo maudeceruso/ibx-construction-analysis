@@ -2,33 +2,28 @@
 title: "Conclusion"
 ---
 
-## In this section
-
-::: {.callout-tip}
-## To write
-Short description of what this section does.
-:::
-
 ## Key Takeaways
 
-::: {.callout-tip}
-## To write
-- Permitting activity doesn't show a clear spatial relationship with the IBX after the announcement.
-- Clusters of violations suggest construction near the future line may be riskier than in surrounding areas.
-:::
+- Permitting activity near the IBX hasn't changed in any notably different way from the rest of Brooklyn and Queens since the 2022 announcement. Neighborhood rankings, tract-level change and trends by distance band show that the corridor either reflects or sees lower activity than the wider area.  
+
+- Flatbush ranks 10th out of all Brooklyn and Queens neighborhoods in the count of violations per 1,000 lots 
+
+- Construction-related violations fell sharply everywhere after 2022, but slightly less near the IBX. From 2023 to 2025, the Near band's index stayed a few points above the farther distance bands. 
+
+- Hotspots of risky construction became smaller and more scattered after the announcement, and sites near the IBX were less likely to be part of a cluster compared to the period before the announcement. Thus, the IBX line does not appear to be driving concentrations of risky construction. 
+
 
 ## Limitations
 
-::: {.callout-tip}
-## To write
-- Limitations of DBSCAN: HDBSCAN may better handle high-density urban areas.
-- ECB violations capture sites that have been in violation for a long time, but not sites that ...
-:::
+- The analysis of risky construction sites relies upon the more restricted dataset of ECB violations which could miss some sites whose violations have not yet been recorded or haven’t been escalated to an ECB violation.  
+
 
 ## Future Research
 
-::: {.callout-tip}
-## To write
-- Predictive model of construction sites likely to end up with ECB violations.
-- Account for surrounding buildings and their upkeep, to find where poor construction practices and negligent building management coincide.
-:::
+- A predictive model of which construction sites are likely to receive ECB violations, using permit, building and owner characteristics. 
+
+- Combining construction data with information on neighboring building conditions and upkeep to find places where risky construction and neglected buildings overlap. More recently, reports have pointed out the poor management of the Flatbush building that collapsed and how this may have compounded the safety risks on the construction site. 
+
+- Revisiting the question as the IBX continues to be developed and receive more funding. It may be too soon to see a shift in development patterns, but as time goes on development pressure along the line may grow. 
+
+ 

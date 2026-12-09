@@ -4,17 +4,17 @@ title: "Methods"
 
 ## In this section
 
-::: {.callout-tip}
-## To write
-Short description of what this section does.
-:::
+
+The Methods section walks through every step taken to collect the data, clean it and engineer new features, all to prepare the data frames to answer the following research questions: 
 
 ## Research Questions
 
-::: {.callout-tip}
-## To write
-Main research questions.
-:::
+
+1. Has construction activity, measured by new building permits, grown faster near the        planned IBX than farther away since the line was announced in 2022? 
+
+2. Have construction-related violations – a sign of risky or non-compliant construction –    become more frequent or more concentrated near the IBX since 2022? 
+
+3. Do hotspots of risky construction cluster closer to the IBX after the announcement        than before? 
 
 ## Sections
 

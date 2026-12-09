@@ -32,3 +32,6 @@ Webiste Plan.docx
 # --- System and tool files ---
 .DS_Store
 .claude/
+
+# Personal drafts
+website_text_drafts.md

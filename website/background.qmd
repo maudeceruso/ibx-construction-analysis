@@ -4,25 +4,22 @@ title: "Background"
 
 ## In this section
 
-::: {.callout-tip}
-## To write
-Short description of what this section does.
-:::
+
+This section provides background on the two events which sparked this project’s research question. 
+
 
 ## The Flatbush Building Collapse
 
 ![The collapsed building at 1321 Flatbush Avenue, Brooklyn. Photo: Catalina Gonella / Gothamist.](images/flatbush_collapse.png){fig-alt="A building with its outer wall torn away, exposing apartment rooms, a stairwell and belongings on several floors" width="85%"}
 
-::: {.callout-tip}
-## To write
-Description of the recent Flatbush building collapse and its main causes.
-:::
+
+On November 11, 2026, a residential apartment building collapsed into an adjacent construction site. The incident took place in the Brooklyn neighborhood of Flatbush. Early media coverage reported that the construction site’s poor adherence to codes and safety protocols may have been partially to blame. Prior to the collapse, the site developer had received stop-work orders by the NYC Department of Buildings (DOB) for specific construction site violations. In this case, safety enforcement protocols were insufficient to prevent this tragedy which left 18 injured and resulted in the loss of 8 lives. 
+
 
 ## The Interborough Express
 
 ![Planned Interborough Express route and stations, from Brooklyn Army Terminal to Roosevelt Avenue. Map: Regional Plan Association.](images/IBX-map-5-2026-RPA.png){fig-alt="Map of the planned Interborough Express light rail route through Brooklyn and Queens, with its stations and subway connections" width="80%"}
 
-::: {.callout-tip}
-## To write
-Description of the Interborough Express line.
-:::
+
+Flatbush is one of the Brooklyn neighborhoods that will soon see the arrival of a new transit line: the Interborough Express (IBX). Announced by Governor Kathy Hochul in 2022, the light rail line is set to run along existing freight rails that stretch from Jackson Heights, Queens to Bay Ridge, Brooklyn, with a total length of 14 miles. The site of the collapse was very close to the future line, prompting the question: how might the arrival of the IBX be influencing development patterns and practices in the areas around the future line?
+

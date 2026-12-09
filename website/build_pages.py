@@ -66,11 +66,21 @@ DATASETS_TABLE = """\
 """
 
 pages["methods/data-collection.ipynb"] = ("Data Collection", False, [
-    ("intro", None),
+    ("intro", """This page lists every dataset used in the project and demonstrates how each was retrieved. The three Department of Buildings datasets (two permit record systems and ECB violations) were downloaded through the NYC Open Data API for Brooklyn and Queens from 2017 on, a page of 50,000 records at a time, and saved locally so each download only has to run once."""),
     ("h", 2, 'Datasets'),
     ("md", DATASETS_TABLE),
     ("h", 2, 'What are ECB Violations?'),
-    ("todo", 'Description of the primary data sources (e.g. what are ECB violations?).'),
+    ("md", """This analysis employs ECB violation data to measure the prevalence of risky construction activity. ECB violations are either Class I DOB violations – the most immediately hazardous class – or other violations that have not been resolved in a timely manner. ECB violations were selected for this study to focus on the construction sites that may pose the greatest immediate risk to health and safety of those around them, like that of the site next door to the building collapse. A civil summons for this type of violation is issued when a property breaks the NYC Construction Codes or Zoning Resolution, which may include unsafe work conditions, work without a permit, or failing to protect the public at a job site. When a development project receives an ECB violation, the developers are required to attend a hearing, formerly held by the Environmental Control Board (ECB) but now adjudicated by the Office of Administrative Trials and Hearings (OATH). Furthermore, a violation can often result in financial penalties.
+
+This analysis focuses on the dataset’s three violation types that are most related to construction and development, which include ‘Construction’, ‘Zoning’, and ‘Site Safety’. The project drops types related to routine building operations such as elevators, boilers, and signs. ‘Construction’ violations made up 97% of the total remaining violations in the dataset."""),
+    ("h", 3, 'What Does a Risky Construction Site Look Like?'),
+    ("md", """These are some examples of what a construction-related violation might consist of:
+
+> MISSING OVERHEAD PROTECTION. AT TIME OF INSPECTION OF AN OPEN SITE OBSERVED NO OVERHEAD PROTECTION AT EXP# 4 FOR THE ADJOINING PROPERTY CREATING A POTENTIAL SAFETY HAZARDOUS CONDITION.
+
+> FAILURE TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY. FIRE ESCAPE OBSTRUCTED WITH FIXED PARK BENCH EXPOSURE 2 AND TREE LEAVES AND BRANCHES OBSTRUCTING AT EXPOSURE 3. POTENTIAL HAZARD., REMOVE
+
+> AT THE TIME OF MY INSPECTION OF A 14-STORY ACTIVE JOB SITE, I OBSERVED DEBRIS PILE THROUGHOUT THE SITE CREATING A POTENTIAL FIRE HAZARD. STOP ALL WORK ON THE ENTIRE SITE AND MAINTAIN ADEQUATE HOUSEKEEP"""),
     ("h", 2, 'Environment Setup'),
     (AP, "1b1e9b5d-68db-41dc-9a0a-f3a39181918c"),  # import os
     (AP, "d9a49115-3d84-463e-ad8b-a00f12855ae4"),  # import requests
@@ -110,7 +120,9 @@ pages["methods/data-collection.ipynb"] = ("Data Collection", False, [
 ])
 
 pages["methods/data-preparation.ipynb"] = ("Data Preparation", False, [
-    ("intro", None),
+    ("intro", """The Data Preparation section documents how the final datasets for building permits and construction-related violations were assembled. First, the two permits datasets were combined, and duplicated permit records were dropped. Only initial permits were kept ensuring that the analysis does not count renewed permits for the same job. Then, the violations data was filtered for construction-related violations only.
+
+This page further shows how all permit and violation records were joined to their respective parcels. To accomplish this, each record must have a BBL – a unique tax lot identifier in NYC. With this value, the records can be joined to the Department of City Planning’s MapPLUTO tax lot geometries. The raw permit and violation datasets began with incomplete or no BBL values. Some were reconstructed from the individual components: the Borough, Block, and Lot numbers. For the remaining records whose constructed or original BBLs did not match the MapPLUTO records or were still missing, the analysis used the BIN – a unique ID for buildings in NYC – to find the most common BBL associated with the BIN based on the already matched pairs. For the records still missing a BBL, a lookup table was built and used to find the record’s BIN and assign the BBL."""),
     ("preview", MERGE, "d2aa6150-affd-4841-a5a8-6245f901f8b4", "Permit records at each cleaning step"),
     ("preview", MERGE, "d728d930-9276-4b8f-b436-5c9c2ce80a9a", "Violation records at each cleaning step"),
     ("h", 2, 'Building the Baseline Datasets'),
@@ -155,7 +167,7 @@ pages["methods/data-preparation.ipynb"] = ("Data Preparation", False, [
 ])
 
 pages["methods/feature-engineering.ipynb"] = ("Feature Engineering", False, [
-    ("intro", None),
+    ("intro", """This page builds the measures used in the analysis. The distance between each tax lot and the future IBX line was measured and the lots were re-classified into three distance bands (Near, within ½ mile; Middle, ½ to 1½ miles; Far, beyond 1½ miles). The analysis seeks to uncover how activity has changed over time, so two study periods were defined: the four-year period prior to the announcement in 2022 (2018-2021) and the four-year period after (2022-2025). Lastly, the permits and violations were spatially joined to census tracts to enable comparison across neighborhoods."""),
     ("preview", AN, "fa3410fe-f4dc-4fea-ae9a-8e5187ce7a64", "Permits and violations by distance band",
      "**Distance from the IBX line**\n\n"
      "- **Near:** within ½ mile\n"
@@ -207,7 +219,7 @@ pages["methods/feature-engineering.ipynb"] = ("Feature Engineering", False, [
 ])
 
 pages["analysis/permits.ipynb"] = ("Permitting Activity and Risky Construction: Exploratory Analysis", True, [
-    ("intro", None),
+    ("intro", """This page includes the initial exploration of construction activity and construction-related violations across space and time. It begins with a look at the total permit and violation counts per 1,000 lots issued post-announcement 2022-2025 in each neighborhood in Brooklyn and Queens. This gives an initial sense of which neighborhoods rank highest for general development activity and risky construction activity. Two choropleth maps then demonstrate the percent change in total permits, and violations within each census tract. Finally, the analysis explores how permitting and construction violation trends differ based on their distance to the IBX line."""),
     ("h", 2, 'Setup'),
     ("h", 3, 'Imports'),
     (AN, "016ee67b-c06d-4a7d-9f7f-cfa4cd168193"),  # from pathlib import Path
@@ -220,30 +232,28 @@ pages["analysis/permits.ipynb"] = ("Permitting Activity and Risky Construction: 
     (AN, "79a4625c-f766-41d3-9db6-31d3169caea2"),  # lot_points.head()
     (AN, "484e6aca-dd0c-4525-9ab7-cd46dca2a9a2"),  # print(permits.shape, violations.shape, lots.shape, lots.crs)
     ("h", 2, 'Where Was Construction Activity Concentrated After the Announcement?'),
-    ("h", 3, 'Which neighborhoods issued the most permits per lot?'),
+    ("h", 3, 'Which neighborhoods issued the most permits per lot during the post-announcement period?'),
     (AN, "ea3b8c82-6ee4-4661-ba89-737557a0ea73"),  # # Post-announcement permits per 1,000 lots, by neighborhood
-    ("interpret", "Which neighborhoods lead in permits per 1,000 lots, and where do the neighborhoods along the IBX fall?"),
+    ("interpret", """The neighborhoods with the most initial permits per 1,000 lots in 2022–2025 are established development hotspots far from the IBX: Downtown Brooklyn-DUMBO-Boerum Hill (about 2,070 per 1,000 lots), Long Island City-Hunters Point (about 1,960) and Brooklyn Heights (about 1,840). Meanwhile, none of the 30 neighborhoods along the IBX, shaded in copper, falls in the top 10, so the IBX corridor doesn’t stand out for permitting activity."""),
     ("h", 3, 'Which neighborhoods had the most construction violations per lot?'),
     (AN, "b4612b6f-f46c-492b-8d22-2929ce88f8ec"),  # # Post-announcement violations per 1,000 lots, by neighborhood
-    ("interpret", "How does the ranking of neighborhoods by violations compare with the permits ranking, especially along the IBX?"),
+    ("interpret", """Some of the same neighborhoods with high permitting activity are similarly represented in the top ranks for construction violations per 1,000 lots. Nevertheless, the neighborhoods along the IBX corridor appear higher in the list, with Flatbush notably being in the top 10. The corridor isn't building more than the rest of Brooklyn and Queens, but it appears to draw slightly more construction violations relative to its size."""),
     ("h", 2, 'Where Did Permits and Violations Rise or Fall After the Announcement?'),
     ("h", 3, 'How is change between the two periods measured?'),
     (AN, "0630999c-8fd5-41da-9f4e-5732973af19e"),  # # Percent change, permits per 1,000 lots, and distance to the IBX (miles)
     (AN, "463abbca-d5f5-42a9-a7b5-e864329a0eb2"),  # # Percent change, violations per 1,000 lots, and distance to the IBX (miles)
     ("h", 3, 'Where did permitting grow or decline?'),
     (AN, "85a9516d-b4ba-4822-b4ed-6a2ac13f381c"),  # # Location of the building collapse at 1321 Flatbush Ave, Brooklyn
-    ("interpret", "Where did permits grow or fall between 2018–21 and 2022–25, and is there a pattern along the IBX or around the collapse site?"),
+    ("interpret", """Across Brooklyn and Queens, permitting appears to be mostly in decline, with some larger pockets of growth in Eastern Queens, Downtown and Northern Brooklyn, as well as the middle region of the IBX corridor. This area includes the neighborhoods of Brownsville, and East New York. The area where the building collapsed saw around a 16% decline in permitting in the last four years compared to the 2018-2021 period."""),
     ("h", 3, 'Where did construction violations grow or decline?'),
     (AN, "a8d266b6-bb73-4a09-ab2a-826ac4d7d62c"),  # # Same choropleth for violations
-    ("interpret", "Violations fell in most tracts. Where did they hold steady or rise, and how does that compare with the permits map?"),
+    ("interpret", """Construction violations appear to have declined at an even steeper rate than permitting across the two boroughs. Only three census tracts that fall within a ½ mile of the IBX line saw above a 25% growth in violations issued. Meanwhile, the area of the collapse site saw a 66% decline."""),
     ("h", 2, 'Did Activity Change More Near the IBX Than Farther Away?'),
-    ("h", 3, 'How are permits and violations spread across the distance bands?'),
     (AN, "b0b27cd7-22a3-4b3a-96d9-6739a023d1bd"),  # map_year = 2025
-    ("interpret", "How do the lots with permits and with violations in 2025 spread across the Near, Middle and Far bands?"),
     ("h", 3, 'How many permits and violations were recorded each year in each band?'),
     (AN, "43f49d1e-834f-44eb-bd2e-36cf65f968ce"),  # # Number of events per year in each band
     ("h", 3, 'How can bands of very different sizes be compared?'),
-    ("todo", 'Description of the indexing calculation that allows comparison across distance bands.'),
+    ("md", """Each distance band occupies vastly different total areas. To compare the permit or violations counts within them against each other, the counts must be standardized. This analysis does so by turning each year’s count into an index. In effect, the count is divided by the pre-2022 average for its respective distance band (far, middle, near). Thus, an index of 100 means a typical pre-announcement year for that band, while an index of 120 means the band is 20% more active."""),
     (AN, "08cd91b1-d528-4d11-a575-2d1c70ee2bf9"),  # # Average yearly count before the announcement, per band
     (AN, "d24fa38e-c89a-454e-b805-0a1d950824fa"),  # permit_counts = permit_counts.merge(permit_base, on="band")
     (AN, "bcc69a07-ad98-487a-9576-718ee9b0ba00"),  # # Repeat the three steps for violation_counts (violation_base, merge, index)
@@ -252,61 +262,49 @@ pages["analysis/permits.ipynb"] = ("Permitting Activity and Risky Construction: 
     (AN, "26aa6db4-ec8e-4439-a948-04de6d3a7cfd"),  # permit_chart = permit_counts.hvplot.line(
     (AN, "d8329c7a-cc36-4f01-8f30-f3eb6d68fac9"),  # # Build violation_final the same way
     (AN, "e4d3529b-b58d-40ab-b4e5-d72a98f71bc5"),  # # Side by side
-    ("interpret", "After 2022, does the Near band rise above Middle and Far for permits? For violations? Was it already ahead before 2022?"),
+    ("interpret", """The initial permits that fall in the Near band did not outpace its neighbors after the 2022 announcement. Permits across all distances fell drastically during the COVID years of 2020-2021 and have all since struggled to catch up to the past levels. Violations exhibit a similar pattern, with a big drop in 2020. They spike back up, however, in 2021, to nearly reach each bands’ pre-2022 average, only to drop back down again. Still, the graph shows that construction sites in violation of city construction codes in the Near band are slightly more prevalent in the post-2022 announcement period than in other distance bands, though the gap is small."""),
     ("h", 3, 'Does the result hold without the COVID years in the baseline?'),
     (AN, "71e26327-8e96-4b6f-8d39-ea7840ae5727"),  # # Pre-COVID baseline: average yearly count in 2017-2019, per band
     (AN, "8bace476-8551-4ea0-9be0-1ff3bcb266bd"),  # # Same y-axis for all four trend charts (pre-2022 and 2017-2019 baselines)
-    ("interpret", "With the 2017–2019 baseline, does the gap between Near and the other bands after 2022 stay about the same?"),
+    ("interpret", """Yes. Using 2017–2019 as the baseline lowers every band's index, because those years were busier than 2020–21, but the comparison between bands stays the same. The permits in the Near band still follow the other bands, and violations in the Near band stay a few points above the others."""),
 ])
 
 pages["analysis/violations.ipynb"] = ("Risky Construction Sites: Cluster Analysis", True, [
-    ("intro", None),
+    ("intro", """While the previous exploratory analysis revealed few signs that the IBX has had any influence in changing patterns of development and violation-drawing construction, this section performs a cluster analysis, using DBSCAN, to identify any potential hotspots of risky construction and how they have shifted over time. The analysis seeks to answer whether sites near the IBX were more likely to be part of a hotspot cluster after the line was announced."""),
     ("h", 2, 'Setup'),
     ("h", 3, 'Imports'),
     (AN, "016ee67b-c06d-4a7d-9f7f-cfa4cd168193"),  # from pathlib import Path  (its output loads the library for the interactive charts)
 
     # 1. Why clusters
-    ("h", 2, 'What Does a Risky Construction Site Look Like?'),
-    ("todo", 'Snapshot of several violations and their descriptions; locate the violation received by the Flatbush construction job.'),
-    ("h", 2, 'Why Look for Clusters of Violations?'),
-    ("describe", 'Motivation: the earlier maps and trend charts count violations by area. Clusters show where risky sites '
-                 'concentrate on the ground, and DBSCAN finds those hotspots without fixing their number or shape in advance, '
-                 'leaving isolated sites as noise. Ask whether hotspots moved toward the future IBX line after 2022.'),
 
     # 2. How the clusters were found
     ("h", 2, 'How Were the Clusters Found?'),
     ("h", 3, 'Which violations are clustered?'),
-    ("describe", 'What goes into the clustering: construction-related violations within 1½ miles of the IBX (Near and Middle bands), '
-                 'one point per lot per period, so a lot with many violations counts once.'),
+    ("md", """The analysis remains focused on the area around the corridor by clustering only construction violations that occur within the Near and Middle bands or 1½ miles of the future line.  The analysis clusters lots that have at least one construction violation tied to them rather than counting each individual violation event. This ensures that one lot does not form a cluster itself if it has several violation records."""),
     (AN, "1c7b2c66-b891-484d-a581-f08ffb10ac51"),  # # Construction violations in the study area (Near + Middle: within 1 1/2 miles of the IBX)
     ("h", 3, 'How close do sites need to be to form a cluster?'),
-    ("describe", 'What the two settings mean: eps = 500 ft (about two short blocks) is the neighborhood radius, and '
-                 'min_samples = 15 is how many violation lots within that radius make a cluster core.'),
+    ("md", """The two parameters in DBSCAN are ‘eps’, or the distance and ‘min_samples’. Here, ‘eps’ is set to 500 feet, meaning that lots within 500 ft of each other may count as neighbors. The minimum number of neighboring lots required to create a core point is set by ‘min_samples’. In this analysis, ‘min_samples’ is 15, so a lot can be the core of a cluster if it is within 500 ft of 15 other lots, including itself. Lots that are not captured by these parameters and fall outside of a cluster are labeled as noise."""),
     (AN, "f8e7147c-af05-4075-833c-7a866ff38a45"),  # eps = 500  # feet: about two short blocks
-    ("h", 3, 'Finding clusters before and after the announcement'),
-    ("describe", 'Why both periods use the same settings, so the number and location of clusters can be compared fairly.'),
     (AN, "c59cf9ed-26b1-4000-8a69-c41809fd55e2"),  # # Same settings for both periods, so the results are comparable
 
     # 3. What changed
     ("h", 2, 'Did Hotspots of Risky Construction Shift Toward the IBX?'),
     ("h", 3, 'Where were the clusters in each period?'),
     (AN, "54cc840c-ad7c-45cd-8721-df9c4502f3c8"),  # fig, axes = plt.subplots(1, 2, figsize=(14, 8))
-    ("interpret", "How do the clusters in 2018–2021 and 2022–2025 compare in number, size and location, especially along the IBX?"),
+    ("interpret", """For violations issued between 2018-2021, DBSCAN identified 116 clusters, while for those issued between 2022-2025, DBSCAN located 110 clusters. In this later period, the clusters were smaller and scattered, and lots labeled as noise increased from 36% to 45%. Generally, risky construction sites became less concentrated around the IBX corridor after the announcement."""),
     ("h", 3, 'Are violation sites near the IBX more likely to be part of a hotspot?'),
     (AN, "f5365234-21b4-432f-bf72-82bcff9eb69e"),  # # Clustered lots only (drop noise)
     (AN, "28b7a89e-fe90-4f0e-841b-342d36235410"),  # # Share of violation lots in a cluster, Near vs. Middle band, paired by period
-    ("interpret", "Compare the share of violation lots in a cluster in the Near and Middle bands. Are near-IBX sites more likely to be part of a hotspot, and did that change after 2022?"),
+    ("interpret", """This cluster analysis reveals that, post-announcement, violation sites near the IBX are not more likely to be part of a cluster or hotspot of other violation sites. In fact, this likelihood has decreased over time, with only 56% of Near-band violation sites making up the total sites within a cluster in 2022-2025, compared to 63% in 2018-2021. Similarly, while 65% of Middle band violation sites fell inside clusters in 2018-2021, this share fell to 54% in 2022-2025."""),
     ("h", 3, 'Do the results depend on the cluster settings?'),
     (AN, "874e06a8-0b37-444d-b652-6085ee1c2113"),  # # Try several parameter combinations on each period and collect the results in one table
     (AN, "7838395f-5cfc-4466-aaa8-976f7f5047fc"),  # # The four measures side by side
-    ("interpret", "Across the tested settings, do the number of clusters, the noise share and the largest cluster change the same way between the two periods? Does the Near band ever cluster noticeably more than the Middle band?"),
+    ("interpret", """The results of the DBSCAN analysis can vary according to the parameter settings. Testing two other parameter settings for eps and min_samples revealed a similar pattern of greater noise and smaller, scattered clusters. Across all settings, the share of Near and Middle band violation lots in a cluster decreases by a similar degree, which further confirms that the earlier observations did not depend on the choice of eps and min_samples."""),
 
     ("h", 2, 'Where Did Clusters Appear, Persist or Disappear Along the Line?'),
     ("h", 3, 'Preparing the map layers'),
     (AN, "23baa24b-0978-4489-b781-7ff4af6a4443"),  # # Clustered lots as points
-    ("h", 3, 'Clusters before and after the announcement'),
     (AN, "91d02159-45bc-4a69-96f3-978f96f8d3cf"),  # # IBX route first: it sets the map's starting view
-    ("interpret", "Zooming along the IBX, where do 2022–2025 clusters (copper) appear without earlier ones (periwinkle), and where do earlier clusters fade? How do they sit relative to the collapse site?"),
 ])
 
 
@@ -349,7 +347,7 @@ def describe(prompt):
 
 
 def interpret(prompt):
-    return f'::: {{.callout-note appearance="simple"}}\n## Interpretation\n*To write:* {prompt}\n:::'
+    return f'::: {{.callout-note appearance="simple"}}\n## Interpretation\n{prompt}\n:::'
 
 
 def preview(name, cell_id, title, legend=None):

@@ -237,13 +237,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#imports" id="toc-imports" class="nav-link" data-scroll-target="#imports">Imports</a></li>
   </ul></li>
-  <li><a href="#what-does-a-risky-construction-site-look-like" id="toc-what-does-a-risky-construction-site-look-like" class="nav-link" data-scroll-target="#what-does-a-risky-construction-site-look-like">What Does a Risky Construction Site Look Like?</a></li>
-  <li><a href="#why-look-for-clusters-of-violations" id="toc-why-look-for-clusters-of-violations" class="nav-link" data-scroll-target="#why-look-for-clusters-of-violations">Why Look for Clusters of Violations?</a></li>
   <li><a href="#how-were-the-clusters-found" id="toc-how-were-the-clusters-found" class="nav-link" data-scroll-target="#how-were-the-clusters-found">How Were the Clusters Found?</a>
   <ul class="collapse">
   <li><a href="#which-violations-are-clustered" id="toc-which-violations-are-clustered" class="nav-link" data-scroll-target="#which-violations-are-clustered">Which violations are clustered?</a></li>
   <li><a href="#how-close-do-sites-need-to-be-to-form-a-cluster" id="toc-how-close-do-sites-need-to-be-to-form-a-cluster" class="nav-link" data-scroll-target="#how-close-do-sites-need-to-be-to-form-a-cluster">How close do sites need to be to form a cluster?</a></li>
-  <li><a href="#finding-clusters-before-and-after-the-announcement" id="toc-finding-clusters-before-and-after-the-announcement" class="nav-link" data-scroll-target="#finding-clusters-before-and-after-the-announcement">Finding clusters before and after the announcement</a></li>
   </ul></li>
   <li><a href="#did-hotspots-of-risky-construction-shift-toward-the-ibx" id="toc-did-hotspots-of-risky-construction-shift-toward-the-ibx" class="nav-link" data-scroll-target="#did-hotspots-of-risky-construction-shift-toward-the-ibx">Did Hotspots of Risky Construction Shift Toward the IBX?</a>
   <ul class="collapse">
@@ -254,7 +251,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#where-did-clusters-appear-persist-or-disappear-along-the-line" id="toc-where-did-clusters-appear-persist-or-disappear-along-the-line" class="nav-link" data-scroll-target="#where-did-clusters-appear-persist-or-disappear-along-the-line">Where Did Clusters Appear, Persist or Disappear Along the Line?</a>
   <ul class="collapse">
   <li><a href="#preparing-the-map-layers" id="toc-preparing-the-map-layers" class="nav-link" data-scroll-target="#preparing-the-map-layers">Preparing the map layers</a></li>
-  <li><a href="#clusters-before-and-after-the-announcement" id="toc-clusters-before-and-after-the-announcement" class="nav-link" data-scroll-target="#clusters-before-and-after-the-announcement">Clusters before and after the announcement</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -283,25 +279,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="in-this-section" class="level2">
 <h2 class="anchored" data-anchor-id="in-this-section">In this section</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>To write
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Short description of what this section does.</p>
-</div>
-</div>
+<p>While the previous exploratory analysis revealed few signs that the IBX has had any influence in changing patterns of development and violation-drawing construction, this section performs a cluster analysis, using DBSCAN, to identify any potential hotspots of risky construction and how they have shifted over time. The analysis seeks to answer whether sites near the IBX were more likely to be part of a hotspot cluster after the line was announced.</p>
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <section id="imports" class="level3">
 <h3 class="anchored" data-anchor-id="imports">Imports</h3>
-<div id="32e051c9" class="cell" data-execution_count="230">
+<div id="79be5995" class="cell" data-execution_count="230">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -932,56 +916,12 @@ if (window.Jupyter !== undefined) {
 </div>
 </section>
 </section>
-<section id="what-does-a-risky-construction-site-look-like" class="level2">
-<h2 class="anchored" data-anchor-id="what-does-a-risky-construction-site-look-like">What Does a Risky Construction Site Look Like?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>To add
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Snapshot of several violations and their descriptions; locate the violation received by the Flatbush construction job.</p>
-</div>
-</div>
-</section>
-<section id="why-look-for-clusters-of-violations" class="level2">
-<h2 class="anchored" data-anchor-id="why-look-for-clusters-of-violations">Why Look for Clusters of Violations?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>To write
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Motivation: the earlier maps and trend charts count violations by area. Clusters show where risky sites concentrate on the ground, and DBSCAN finds those hotspots without fixing their number or shape in advance, leaving isolated sites as noise. Ask whether hotspots moved toward the future IBX line after 2022.</p>
-</div>
-</div>
-</section>
 <section id="how-were-the-clusters-found" class="level2">
 <h2 class="anchored" data-anchor-id="how-were-the-clusters-found">How Were the Clusters Found?</h2>
 <section id="which-violations-are-clustered" class="level3">
 <h3 class="anchored" data-anchor-id="which-violations-are-clustered">Which violations are clustered?</h3>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>To write
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>What goes into the clustering: construction-related violations within 1½ miles of the IBX (Near and Middle bands), one point per lot per period, so a lot with many violations counts once.</p>
-</div>
-</div>
-<div id="ea4839e8" class="cell" data-execution_count="269">
+<p>The analysis remains focused on the area around the corridor by clustering only construction violations that occur within the Near and Middle bands or 1½ miles of the future line. The analysis clusters lots that have at least one construction violation tied to them rather than counting each individual violation event. This ensures that one lot does not form a cluster itself if it has several violation records.</p>
+<div id="04cbd2cb" class="cell" data-execution_count="269">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construction violations in the study area (Near + Middle: within 1 1/2 miles of the IBX)</span></span>
@@ -1012,43 +952,15 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="how-close-do-sites-need-to-be-to-form-a-cluster" class="level3">
 <h3 class="anchored" data-anchor-id="how-close-do-sites-need-to-be-to-form-a-cluster">How close do sites need to be to form a cluster?</h3>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>To write
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>What the two settings mean: eps = 500 ft (about two short blocks) is the neighborhood radius, and min_samples = 15 is how many violation lots within that radius make a cluster core.</p>
-</div>
-</div>
-<div id="6b9f9e55" class="cell" data-execution_count="270">
+<p>The two parameters in DBSCAN are ‘eps’, or the distance and ‘min_samples’. Here, ‘eps’ is set to 500 feet, meaning that lots within 500 ft of each other may count as neighbors. The minimum number of neighboring lots required to create a core point is set by ‘min_samples’. In this analysis, ‘min_samples’ is 15, so a lot can be the core of a cluster if it is within 500 ft of 15 other lots, including itself. Lots that are not captured by these parameters and fall outside of a cluster are labeled as noise.</p>
+<div id="5f19d8be" class="cell" data-execution_count="270">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> <span class="dv">500</span>  <span class="co"># feet: about two short blocks</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>min_samples <span class="op">=</span> <span class="dv">15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section>
-<section id="finding-clusters-before-and-after-the-announcement" class="level3">
-<h3 class="anchored" data-anchor-id="finding-clusters-before-and-after-the-announcement">Finding clusters before and after the announcement</h3>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>To write
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Why both periods use the same settings, so the number and location of clusters can be compared fairly.</p>
-</div>
-</div>
-<div id="76b90e9d" class="cell" data-execution_count="271">
+<div id="ec8cd073" class="cell" data-execution_count="271">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same settings for both periods, so the results are comparable</span></span>
@@ -1078,7 +990,7 @@ Name: label, dtype: int64</code></pre>
 <h2 class="anchored" data-anchor-id="did-hotspots-of-risky-construction-shift-toward-the-ibx">Did Hotspots of Risky Construction Shift Toward the IBX?</h2>
 <section id="where-were-the-clusters-in-each-period" class="level3">
 <h3 class="anchored" data-anchor-id="where-were-the-clusters-in-each-period">Where were the clusters in each period?</h3>
-<div id="548f77ae" class="cell" data-execution_count="272">
+<div id="bef27af8" class="cell" data-execution_count="272">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>))</span>
@@ -1124,13 +1036,13 @@ Name: label, dtype: int64</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>To write:</em> How do the clusters in 2018–2021 and 2022–2025 compare in number, size and location, especially along the IBX?</p>
+<p>For violations issued between 2018-2021, DBSCAN identified 116 clusters, while for those issued between 2022-2025, DBSCAN located 110 clusters. In this later period, the clusters were smaller and scattered, and lots labeled as noise increased from 36% to 45%. Generally, risky construction sites became less concentrated around the IBX corridor after the announcement.</p>
 </div>
 </div>
 </section>
 <section id="are-violation-sites-near-the-ibx-more-likely-to-be-part-of-a-hotspot" class="level3">
 <h3 class="anchored" data-anchor-id="are-violation-sites-near-the-ibx-more-likely-to-be-part-of-a-hotspot">Are violation sites near the IBX more likely to be part of a hotspot?</h3>
-<div id="2661227a" class="cell" data-execution_count="273">
+<div id="16e81a27" class="cell" data-execution_count="273">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clustered lots only (drop noise)</span></span>
@@ -1219,7 +1131,7 @@ Name: label, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="0e36bfd2" class="cell" data-execution_count="274">
+<div id="54467518" class="cell" data-execution_count="274">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Share of violation lots in a cluster, Near vs. Middle band, paired by period</span></span>
@@ -1326,13 +1238,13 @@ Name: label, dtype: int64</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>To write:</em> Compare the share of violation lots in a cluster in the Near and Middle bands. Are near-IBX sites more likely to be part of a hotspot, and did that change after 2022?</p>
+<p>This cluster analysis reveals that, post-announcement, violation sites near the IBX are not more likely to be part of a cluster or hotspot of other violation sites. In fact, this likelihood has decreased over time, with only 56% of Near-band violation sites making up the total sites within a cluster in 2022-2025, compared to 63% in 2018-2021. Similarly, while 65% of Middle band violation sites fell inside clusters in 2018-2021, this share fell to 54% in 2022-2025.</p>
 </div>
 </div>
 </section>
 <section id="do-the-results-depend-on-the-cluster-settings" class="level3">
 <h3 class="anchored" data-anchor-id="do-the-results-depend-on-the-cluster-settings">Do the results depend on the cluster settings?</h3>
-<div id="f63a9b74" class="cell" data-execution_count="275">
+<div id="b9d40595" class="cell" data-execution_count="275">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Try several parameter combinations on each period and collect the results in one table</span></span>
@@ -1435,7 +1347,7 @@ Name: label, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="ae5cfa47" class="cell" data-execution_count="276">
+<div id="a16afbc2" class="cell" data-execution_count="276">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The four measures side by side: one pair of bars (before / after) for each setting</span></span>
@@ -1555,7 +1467,7 @@ Name: label, dtype: int64</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>To write:</em> Across the tested settings, do the number of clusters, the noise share and the largest cluster change the same way between the two periods? Does the Near band ever cluster noticeably more than the Middle band?</p>
+<p>The results of the DBSCAN analysis can vary according to the parameter settings. Testing two other parameter settings for eps and min_samples revealed a similar pattern of greater noise and smaller, scattered clusters. Across all settings, the share of Near and Middle band violation lots in a cluster decreases by a similar degree, which further confirms that the earlier observations did not depend on the choice of eps and min_samples.</p>
 </div>
 </div>
 </section>
@@ -1564,7 +1476,7 @@ Name: label, dtype: int64</code></pre>
 <h2 class="anchored" data-anchor-id="where-did-clusters-appear-persist-or-disappear-along-the-line">Where Did Clusters Appear, Persist or Disappear Along the Line?</h2>
 <section id="preparing-the-map-layers" class="level3">
 <h3 class="anchored" data-anchor-id="preparing-the-map-layers">Preparing the map layers</h3>
-<div id="7c8300eb" class="cell" data-execution_count="279">
+<div id="6adf726a" class="cell" data-execution_count="279">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clustered lots as points</span></span>
@@ -1651,10 +1563,7 @@ Name: label, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-</section>
-<section id="clusters-before-and-after-the-announcement" class="level3">
-<h3 class="anchored" data-anchor-id="clusters-before-and-after-the-announcement">Clusters before and after the announcement</h3>
-<div id="d1c885b3" class="cell" data-execution_count="280">
+<div id="fa046b35" class="cell" data-execution_count="280">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># IBX route first: it sets the map's starting view</span></span>
@@ -2598,19 +2507,6 @@ Name: label, dtype: int64</code></pre>
         
 </script>
 </html>" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen=""></iframe></div></div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><em>To write:</em> Zooming along the IBX, where do 2022–2025 clusters (copper) appear without earlier ones (periwinkle), and where do earlier clusters fade? How do they sit relative to the collapse site?</p>
 </div>
 </div>
 

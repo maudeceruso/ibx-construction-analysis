@@ -8,10 +8,6 @@ toc: false
 ![](images/lots_by_band_2025.png){fig-alt="Lots with initial permits and construction-related violations by distance from the IBX, 2025"}
 :::
 
-::: {.callout-tip}
-## To decide
-Representative graphic from the analysis (placeholder: lots by distance band, 2025).
-:::
 
 ## About the Project
 

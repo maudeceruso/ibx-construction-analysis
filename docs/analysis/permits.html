@@ -242,7 +242,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#where-was-construction-activity-concentrated-after-the-announcement" id="toc-where-was-construction-activity-concentrated-after-the-announcement" class="nav-link" data-scroll-target="#where-was-construction-activity-concentrated-after-the-announcement">Where Was Construction Activity Concentrated After the Announcement?</a>
   <ul class="collapse">
-  <li><a href="#which-neighborhoods-issued-the-most-permits-per-lot" id="toc-which-neighborhoods-issued-the-most-permits-per-lot" class="nav-link" data-scroll-target="#which-neighborhoods-issued-the-most-permits-per-lot">Which neighborhoods issued the most permits per lot?</a></li>
+  <li><a href="#which-neighborhoods-issued-the-most-permits-per-lot-during-the-post-announcement-period" id="toc-which-neighborhoods-issued-the-most-permits-per-lot-during-the-post-announcement-period" class="nav-link" data-scroll-target="#which-neighborhoods-issued-the-most-permits-per-lot-during-the-post-announcement-period">Which neighborhoods issued the most permits per lot during the post-announcement period?</a></li>
   <li><a href="#which-neighborhoods-had-the-most-construction-violations-per-lot" id="toc-which-neighborhoods-had-the-most-construction-violations-per-lot" class="nav-link" data-scroll-target="#which-neighborhoods-had-the-most-construction-violations-per-lot">Which neighborhoods had the most construction violations per lot?</a></li>
   </ul></li>
   <li><a href="#where-did-permits-and-violations-rise-or-fall-after-the-announcement" id="toc-where-did-permits-and-violations-rise-or-fall-after-the-announcement" class="nav-link" data-scroll-target="#where-did-permits-and-violations-rise-or-fall-after-the-announcement">Where Did Permits and Violations Rise or Fall After the Announcement?</a>
@@ -253,7 +253,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#did-activity-change-more-near-the-ibx-than-farther-away" id="toc-did-activity-change-more-near-the-ibx-than-farther-away" class="nav-link" data-scroll-target="#did-activity-change-more-near-the-ibx-than-farther-away">Did Activity Change More Near the IBX Than Farther Away?</a>
   <ul class="collapse">
-  <li><a href="#how-are-permits-and-violations-spread-across-the-distance-bands" id="toc-how-are-permits-and-violations-spread-across-the-distance-bands" class="nav-link" data-scroll-target="#how-are-permits-and-violations-spread-across-the-distance-bands">How are permits and violations spread across the distance bands?</a></li>
   <li><a href="#how-many-permits-and-violations-were-recorded-each-year-in-each-band" id="toc-how-many-permits-and-violations-were-recorded-each-year-in-each-band" class="nav-link" data-scroll-target="#how-many-permits-and-violations-were-recorded-each-year-in-each-band">How many permits and violations were recorded each year in each band?</a></li>
   <li><a href="#how-can-bands-of-very-different-sizes-be-compared" id="toc-how-can-bands-of-very-different-sizes-be-compared" class="nav-link" data-scroll-target="#how-can-bands-of-very-different-sizes-be-compared">How can bands of very different sizes be compared?</a></li>
   <li><a href="#did-the-near-band-pull-ahead-after-2022" id="toc-did-the-near-band-pull-ahead-after-2022" class="nav-link" data-scroll-target="#did-the-near-band-pull-ahead-after-2022">Did the Near band pull ahead after 2022?</a></li>
@@ -286,25 +285,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="in-this-section" class="level2">
 <h2 class="anchored" data-anchor-id="in-this-section">In this section</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>To write
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Short description of what this section does.</p>
-</div>
-</div>
+<p>This page includes the initial exploration of construction activity and construction-related violations across space and time. It begins with a look at the total permit and violation counts per 1,000 lots issued post-announcement 2022-2025 in each neighborhood in Brooklyn and Queens. This gives an initial sense of which neighborhoods rank highest for general development activity and risky construction activity. Two choropleth maps then demonstrate the percent change in total permits, and violations within each census tract. Finally, the analysis explores how permitting and construction violation trends differ based on their distance to the IBX line.</p>
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <section id="imports" class="level3">
 <h3 class="anchored" data-anchor-id="imports">Imports</h3>
-<div id="4c891d4f" class="cell" data-execution_count="230">
+<div id="74d1041c" class="cell" data-execution_count="230">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -936,7 +923,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="color-palette" class="level3">
 <h3 class="anchored" data-anchor-id="color-palette">Color palette</h3>
-<div id="017180f1" class="cell" data-execution_count="231">
+<div id="3e42dcff" class="cell" data-execution_count="231">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Distance band colors: copper (Near), plum (Middle), warm grey (Far)</span></span>
@@ -963,7 +950,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="load-the-cleaned-data" class="level3">
 <h3 class="anchored" data-anchor-id="load-the-cleaned-data">Load the cleaned data</h3>
-<div id="9371175e" class="cell" data-execution_count="232">
+<div id="df442b53" class="cell" data-execution_count="232">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> Path(<span class="st">"data"</span>)</span>
@@ -979,7 +966,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="convert-pluto-lots-from-polygons-to-points" class="level3">
 <h3 class="anchored" data-anchor-id="convert-pluto-lots-from-polygons-to-points">Convert PLUTO lots from polygons to points</h3>
-<div id="fed88fb4" class="cell" data-execution_count="233">
+<div id="c868368d" class="cell" data-execution_count="233">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One point per lot: the center of the lot, in feet (EPSG:2263)</span></span>
@@ -988,7 +975,7 @@ if (window.Jupyter !== undefined) {
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>lot_points <span class="op">=</span> lots[[<span class="st">"bbl"</span>, <span class="st">"band"</span>, <span class="st">"dist_ft"</span>, <span class="st">"x"</span>, <span class="st">"y"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="55624dc1" class="cell" data-execution_count="234">
+<div id="b4620631" class="cell" data-execution_count="234">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>lot_points.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1055,7 +1042,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="df804f34" class="cell" data-execution_count="235">
+<div id="194e15dd" class="cell" data-execution_count="235">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(permits.shape, violations.shape, lots.shape, lots.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1068,9 +1055,9 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="where-was-construction-activity-concentrated-after-the-announcement" class="level2">
 <h2 class="anchored" data-anchor-id="where-was-construction-activity-concentrated-after-the-announcement">Where Was Construction Activity Concentrated After the Announcement?</h2>
-<section id="which-neighborhoods-issued-the-most-permits-per-lot" class="level3">
-<h3 class="anchored" data-anchor-id="which-neighborhoods-issued-the-most-permits-per-lot">Which neighborhoods issued the most permits per lot?</h3>
-<div id="33b89e70" class="cell" data-execution_count="253">
+<section id="which-neighborhoods-issued-the-most-permits-per-lot-during-the-post-announcement-period" class="level3">
+<h3 class="anchored" data-anchor-id="which-neighborhoods-issued-the-most-permits-per-lot-during-the-post-announcement-period">Which neighborhoods issued the most permits per lot during the post-announcement period?</h3>
+<div id="9c635854" class="cell" data-execution_count="253">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Post-announcement permits per 1,000 lots, by neighborhood</span></span>
@@ -1182,13 +1169,13 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>To write:</em> Which neighborhoods lead in permits per 1,000 lots, and where do the neighborhoods along the IBX fall?</p>
+<p>The neighborhoods with the most initial permits per 1,000 lots in 2022–2025 are established development hotspots far from the IBX: Downtown Brooklyn-DUMBO-Boerum Hill (about 2,070 per 1,000 lots), Long Island City-Hunters Point (about 1,960) and Brooklyn Heights (about 1,840). Meanwhile, none of the 30 neighborhoods along the IBX, shaded in copper, falls in the top 10, so the IBX corridor doesn’t stand out for permitting activity.</p>
 </div>
 </div>
 </section>
 <section id="which-neighborhoods-had-the-most-construction-violations-per-lot" class="level3">
 <h3 class="anchored" data-anchor-id="which-neighborhoods-had-the-most-construction-violations-per-lot">Which neighborhoods had the most construction violations per lot?</h3>
-<div id="1ed9ce7b" class="cell" data-execution_count="254">
+<div id="ebfdace0" class="cell" data-execution_count="254">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Post-announcement violations per 1,000 lots, by neighborhood</span></span>
@@ -1299,7 +1286,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>To write:</em> How does the ranking of neighborhoods by violations compare with the permits ranking, especially along the IBX?</p>
+<p>Some of the same neighborhoods with high permitting activity are similarly represented in the top ranks for construction violations per 1,000 lots. Nevertheless, the neighborhoods along the IBX corridor appear higher in the list, with Flatbush notably being in the top 10. The corridor isn’t building more than the rest of Brooklyn and Queens, but it appears to draw slightly more construction violations relative to its size.</p>
 </div>
 </div>
 </section>
@@ -1308,7 +1295,7 @@ if (window.Jupyter !== undefined) {
 <h2 class="anchored" data-anchor-id="where-did-permits-and-violations-rise-or-fall-after-the-announcement">Where Did Permits and Violations Rise or Fall After the Announcement?</h2>
 <section id="how-is-change-between-the-two-periods-measured" class="level3">
 <h3 class="anchored" data-anchor-id="how-is-change-between-the-two-periods-measured">How is change between the two periods measured?</h3>
-<div id="367453b0" class="cell" data-execution_count="251">
+<div id="a1b0f691" class="cell" data-execution_count="251">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent change, permits per 1,000 lots, and distance to the IBX (miles)</span></span>
@@ -1479,7 +1466,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="e4400b19" class="cell" data-execution_count="252">
+<div id="3091bab4" class="cell" data-execution_count="252">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent change, violations per 1,000 lots, and distance to the IBX (miles)</span></span>
@@ -1653,7 +1640,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="where-did-permitting-grow-or-decline" class="level3">
 <h3 class="anchored" data-anchor-id="where-did-permitting-grow-or-decline">Where did permitting grow or decline?</h3>
-<div id="19423346" class="cell" data-execution_count="255">
+<div id="6aa6ea0a" class="cell" data-execution_count="255">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Location of the building collapse at 1321 Flatbush Ave, Brooklyn</span></span>
@@ -2883,13 +2870,13 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>To write:</em> Where did permits grow or fall between 2018–21 and 2022–25, and is there a pattern along the IBX or around the collapse site?</p>
+<p>Across Brooklyn and Queens, permitting appears to be mostly in decline, with some larger pockets of growth in Eastern Queens, Downtown and Northern Brooklyn, as well as the middle region of the IBX corridor. This area includes the neighborhoods of Brownsville, and East New York. The area where the building collapsed saw around a 16% decline in permitting in the last four years compared to the 2018-2021 period.</p>
 </div>
 </div>
 </section>
 <section id="where-did-construction-violations-grow-or-decline" class="level3">
 <h3 class="anchored" data-anchor-id="where-did-construction-violations-grow-or-decline">Where did construction violations grow or decline?</h3>
-<div id="78801aad" class="cell" data-execution_count="256">
+<div id="11a27d79" class="cell" data-execution_count="256">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same choropleth for violations</span></span>
@@ -3984,16 +3971,14 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>To write:</em> Violations fell in most tracts. Where did they hold steady or rise, and how does that compare with the permits map?</p>
+<p>Construction violations appear to have declined at an even steeper rate than permitting across the two boroughs. Only three census tracts that fall within a ½ mile of the IBX line saw above a 25% growth in violations issued. Meanwhile, the area of the collapse site saw a 66% decline.</p>
 </div>
 </div>
 </section>
 </section>
 <section id="did-activity-change-more-near-the-ibx-than-farther-away" class="level2">
 <h2 class="anchored" data-anchor-id="did-activity-change-more-near-the-ibx-than-farther-away">Did Activity Change More Near the IBX Than Farther Away?</h2>
-<section id="how-are-permits-and-violations-spread-across-the-distance-bands" class="level3">
-<h3 class="anchored" data-anchor-id="how-are-permits-and-violations-spread-across-the-distance-bands">How are permits and violations spread across the distance bands?</h3>
-<div id="099b06b1" class="cell" data-execution_count="257">
+<div id="6e388df7" class="cell" data-execution_count="257">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>map_year <span class="op">=</span> <span class="dv">2025</span></span>
@@ -4042,23 +4027,9 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><em>To write:</em> How do the lots with permits and with violations in 2025 spread across the Near, Middle and Far bands?</p>
-</div>
-</div>
-</section>
 <section id="how-many-permits-and-violations-were-recorded-each-year-in-each-band" class="level3">
 <h3 class="anchored" data-anchor-id="how-many-permits-and-violations-were-recorded-each-year-in-each-band">How many permits and violations were recorded each year in each band?</h3>
-<div id="4dbb4098" class="cell" data-execution_count="258">
+<div id="19887658" class="cell" data-execution_count="258">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of events per year in each band</span></span>
@@ -4120,20 +4091,8 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="how-can-bands-of-very-different-sizes-be-compared" class="level3">
 <h3 class="anchored" data-anchor-id="how-can-bands-of-very-different-sizes-be-compared">How can bands of very different sizes be compared?</h3>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>To add
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Description of the indexing calculation that allows comparison across distance bands.</p>
-</div>
-</div>
-<div id="3ea863c3" class="cell" data-execution_count="259">
+<p>Each distance band occupies vastly different total areas. To compare the permit or violations counts within them against each other, the counts must be standardized. This analysis does so by turning each year’s count into an index. In effect, the count is divided by the pre-2022 average for its respective distance band (far, middle, near). Thus, an index of 100 means a typical pre-announcement year for that band, while an index of 120 means the band is 20% more active.</p>
+<div id="dcc7c260" class="cell" data-execution_count="259">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average yearly count before the announcement, per band</span></span>
@@ -4178,7 +4137,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="9b0599be" class="cell" data-execution_count="260">
+<div id="dac3329d" class="cell" data-execution_count="260">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>permit_counts <span class="op">=</span> permit_counts.merge(permit_base, on<span class="op">=</span><span class="st">"band"</span>)</span>
@@ -4248,7 +4207,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="0554ebe3" class="cell" data-execution_count="261">
+<div id="b2ff3c95" class="cell" data-execution_count="261">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Repeat the three steps for violation_counts (violation_base, merge, index)</span></span>
@@ -4293,7 +4252,7 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 </div>
-<div id="7a02dccd" class="cell" data-execution_count="262">
+<div id="fcbd5563" class="cell" data-execution_count="262">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>violation_counts <span class="op">=</span> violation_counts.merge(violation_base, on<span class="op">=</span><span class="st">"band"</span>)</span>
@@ -4366,7 +4325,7 @@ if (window.Jupyter !== undefined) {
 </section>
 <section id="did-the-near-band-pull-ahead-after-2022" class="level3">
 <h3 class="anchored" data-anchor-id="did-the-near-band-pull-ahead-after-2022">Did the Near band pull ahead after 2022?</h3>
-<div id="200cfa75" class="cell" data-execution_count="263">
+<div id="bed94be4" class="cell" data-execution_count="263">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>permit_chart <span class="op">=</span> permit_counts.hvplot.line(</span>
@@ -4467,7 +4426,7 @@ if (window.Jupyter !== undefined) {
 })(window);</script>
 </div>
 </div>
-<div id="16a62a58" class="cell" data-execution_count="265">
+<div id="49c7f0ff" class="cell" data-execution_count="265">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build violation_final the same way</span></span>
@@ -4568,7 +4527,7 @@ if (window.Jupyter !== undefined) {
 })(window);</script>
 </div>
 </div>
-<div id="349c037b" class="cell" data-execution_count="266">
+<div id="6e93b329" class="cell" data-execution_count="266">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Side by side </span></span>
@@ -4661,13 +4620,13 @@ if (window.Jupyter !== undefined) {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>To write:</em> After 2022, does the Near band rise above Middle and Far for permits? For violations? Was it already ahead before 2022?</p>
+<p>The initial permits that fall in the Near band did not outpace its neighbors after the 2022 announcement. Permits across all distances fell drastically during the COVID years of 2020-2021 and have all since struggled to catch up to the past levels. Violations exhibit a similar pattern, with a big drop in 2020. They spike back up, however, in 2021, to nearly reach each bands’ pre-2022 average, only to drop back down again. Still, the graph shows that construction sites in violation of city construction codes in the Near band are slightly more prevalent in the post-2022 announcement period than in other distance bands, though the gap is small.</p>
 </div>
 </div>
 </section>
 <section id="does-the-result-hold-without-the-covid-years-in-the-baseline" class="level3">
 <h3 class="anchored" data-anchor-id="does-the-result-hold-without-the-covid-years-in-the-baseline">Does the result hold without the COVID years in the baseline?</h3>
-<div id="b870837e" class="cell" data-execution_count="267">
+<div id="6cca62bc" class="cell" data-execution_count="267">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pre-COVID baseline: average yearly count in 2017-2019, per band</span></span>
@@ -4710,7 +4669,7 @@ Violations: average index 2022-2025
 2    Near   63.0        59.1</code></pre>
 </div>
 </div>
-<div id="a767147f" class="cell" data-execution_count="268">
+<div id="f713f247" class="cell" data-execution_count="268">
 <details class="code-fold">
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same y-axis for all four trend charts (pre-2022 and 2017-2019 baselines)</span></span>
@@ -4839,7 +4798,7 @@ Violations: average index 2022-2025
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>To write:</em> With the 2017–2019 baseline, does the gap between Near and the other bands after 2022 stay about the same?</p>
+<p>Yes. Using 2017–2019 as the baseline lowers every band’s index, because those years were busier than 2020–21, but the comparison between bands stays the same. The permits in the Near band still follow the other bands, and violations in the Near band stay a few points above the others.</p>
 </div>
 </div>
 
